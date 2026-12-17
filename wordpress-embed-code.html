@@ -1,0 +1,18 @@
+<!-- TwoTone Cleaner (hosted on GitHub Pages). Paste into a WordPress "Custom HTML" block. -->
+<iframe id="tt-cleaner" src="https://jamestwotone.github.io/twotone-cleaner/" title="TwoTone Cleaner" scrolling="no" style="display:block;width:100%;height:1450px;border:0;background:#fff"></iframe>
+<script>
+(function(){
+  var f = document.getElementById('tt-cleaner'), ORIGIN = new URL(f.src).origin;
+  window.addEventListener('message', function(e){
+    if (e.origin !== ORIGIN || e.source !== f.contentWindow) return;
+    if (e.data && e.data.tt === 'height' && e.data.h > 0) f.style.height = e.data.h + 'px';
+  });
+  function view(){
+    var r = f.getBoundingClientRect();
+    f.contentWindow && f.contentWindow.postMessage({tt:'view', bottom: Math.min(window.innerHeight, r.bottom) - r.top}, ORIGIN);
+  }
+  window.addEventListener('scroll', view, {passive:true});
+  window.addEventListener('resize', view);
+  f.addEventListener('load', view);
+})();
+</script>

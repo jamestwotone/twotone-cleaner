@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwoTone Cleaner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--navy:#094267;--black:#111111;--green:#bacc32;--blue:#0181c1;--breezy:#21adea;
+--bg:light-dark(#ffffff,#111111);--ink:light-dark(#111111,#ffffff);
+--mut:light-dark(rgba(17,17,17,.75),rgba(255,255,255,.75));
+--faint:light-dark(rgba(17,17,17,.5),rgba(255,255,255,.5));
+--line:light-dark(rgba(17,17,17,.14),rgba(255,255,255,.18));
+--soft:light-dark(#f4f6f8,#1a1d20);
+--pri-bg:light-dark(#094267,#ffffff);--pri-ink:light-dark(#ffffff,#094267);
+--serif:"Ivy Journal","Newsreader",Georgia,serif;--sans:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--breezy);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+
+header{background:var(--navy);color:#fff}
+header .wrap{padding-top:clamp(22px,3vw,36px)}
+.logo{display:block;height:46px;width:auto;color:#fff}
+.logo .sub{opacity:.75}
+h1{font:400 clamp(40px,6.4vw,68px)/1.02 var(--serif);margin:clamp(28px,4vw,52px) 0 12px;letter-spacing:-.01em}
+.lede{margin:0;max-width:60ch;color:rgba(255,255,255,.75);font-size:17px}
+nav{display:flex;gap:32px;margin-top:clamp(26px,3.4vw,40px)}
+nav button{background:none;border:0;padding:12px 0 14px;font-size:18px;font-weight:500;color:rgba(255,255,255,.75);border-bottom:4px solid transparent;min-height:44px}
+nav button[aria-selected=true]{color:#fff;border-bottom-color:var(--green)}
+nav button:hover{color:#fff}
+
+main{padding-block:clamp(24px,3.5vw,44px) 8px}
+.intro{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin:0 0 18px}
+.intro p{margin:0;color:var(--mut);max-width:64ch}
+.drop{display:grid;place-items:center;gap:6px;width:100%;min-height:clamp(260px,34vw,360px);padding:32px 20px;border:2px dashed var(--line);border-radius:16px;background:var(--soft);text-align:center;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--navy);background:light-dark(#eef3f6,#1d2328)}
+:root[data-theme=dark] .drop:hover,:root[data-theme=dark] .drop.over{border-color:var(--breezy)}
+.drop svg{width:112px;height:auto;margin-bottom:6px}
+.drop strong{font-size:clamp(18px,2.2vw,22px);font-weight:500}
+.drop span{color:var(--mut)}
+.fine{color:var(--mut);font-size:14px;margin:12px 0 0}
+.linkish{background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-decoration-color:var(--breezy);text-underline-offset:3px;font-weight:500}
+
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin:28px 0 6px}
+.bar h2{font:700 20px/1.2 var(--sans);margin:0}
+.bar .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid var(--pri-bg);background:var(--pri-bg);color:var(--pri-ink);font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{min-height:40px;padding:7px 16px;font-size:14px}
+
+ul.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.th{width:64px;height:64px;border-radius:10px;background:var(--soft);display:grid;place-items:center;overflow:hidden;font-size:12px;font-weight:600;color:var(--mut);border:1px solid var(--line)}
+.th img{width:100%;height:100%;object-fit:cover}
+.nm{font-weight:600;overflow-wrap:anywhere;display:block}
+.meta{color:var(--mut);font-size:14px;display:block}
+.msg{font-size:14px;display:block;margin-top:2px}
+.msg.err{color:light-dark(#9a1b1b,#ff9c9c)}
+.act{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;border:1.5px solid transparent}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.chip.ai{background:var(--navy);color:#fff}
+.chip.ai::before{background:var(--breezy)}
+:root[data-theme=dark] .chip.ai,.dk .chip.ai{border-color:var(--breezy)}
+.chip.meta{border-color:currentColor;color:var(--ink)}
+.chip.none,.chip.ok{background:var(--green);color:#111}
+.chip.busy{color:var(--mut);border-color:var(--line)}
+.chip.busy::before{animation:pulse 1s infinite alternate}
+.chip.bad{border-color:currentColor;color:light-dark(#9a1b1b,#ff9c9c)}
+@keyframes pulse{to{opacity:.2}}
+.prog{grid-column:2/-1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
+details{grid-column:2/-1}
+summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--mut);padding:4px 0;min-height:32px;display:flex;align-items:center;gap:6px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;margin-right:4px}
+details[open] summary::before{transform:rotate(45deg)}
+.why{margin:6px 0 2px;padding:10px 14px;border-left:3px solid var(--blue);background:var(--soft);font-size:14px}
+.why b{display:block;margin-bottom:2px}
+.why ul{margin:0;padding-left:18px}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:8px 0 4px}
+.g{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.g h4{margin:0 0 6px;font-size:14px;font-weight:700;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.g h4 small{font-weight:400;color:var(--mut)}
+.g h4 em{font-style:normal;font-weight:500;font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:0 8px}
+.g.kept{background:var(--soft)}
+dl{margin:0;display:grid;grid-template-columns:minmax(90px,38%) minmax(0,1fr);gap:3px 12px;font-size:13.5px}
+dt{color:var(--mut);min-width:0;overflow-wrap:anywhere}
+dd{margin:0;overflow-wrap:anywhere}
+
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 48px;margin-top:clamp(40px,5vw,64px);padding-top:clamp(28px,3vw,36px);border-top:1px solid var(--line)}
+.notes h2{font:400 30px/1.1 var(--serif);margin:0 0 10px}
+.notes ul{margin:0;padding-left:20px;color:var(--mut);font-size:15px}
+.notes li{margin:5px 0}
+.notes li b{color:var(--ink);font-weight:600}
+footer{margin-top:clamp(40px,5vw,64px);background:var(--navy);color:rgba(255,255,255,.75);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:22px}
+footer .logo{height:30px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--black);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;max-width:min(560px,calc(100vw - 32px));transition:opacity .2s,transform .2s;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:5}
+:root[data-theme=dark] .toast{background:#fff;color:#111}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip.ai{border-color:var(--breezy)}:root:not([data-theme=light]) .drop:hover{border-color:var(--breezy)}}
+@media(max-width:600px){.row{grid-template-columns:52px minmax(0,1fr)}.th{width:52px;height:52px}.act{grid-column:1/-1;justify-content:flex-start}details,.prog{grid-column:1/-1}nav{gap:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <svg class="logo " viewBox="0 0 1788.47 500.46" role="img" aria-label="TwoTone Creative"><path fill="#b9cb33" d="M406.18,269.53c-1.05,5.66-3.14,11.17-6.26,16.53-3.04,5.23-6.74,9.81-11.1,13.73-4.36,3.93-9.11,6.87-14.25,8.85-5.14,1.97-10.62,2.75-16.46,2.34-5.84-.41-11.69-2.3-17.56-5.66-4.08-2.34-7.54-5.04-10.39-8.1-2.86-3.07-5.3-6.41-7.34-10.04-2.05-3.63-3.75-7.5-5.12-11.61-1.36-4.11-2.62-8.33-3.79-12.64l-16.39-64.13-30.35,52.15h0l42.02,72.21-16.71,9.58-79.59-21.48c-6.17-1.53-12.21-2.44-18.11-2.7-5.91-.26-11.56,1.15-16.95,4.24-3.36,1.92-6.04,4.26-8.04,6.98-2.01,2.74-3.38,5.67-4.12,8.79-.74,3.12-.82,6.34-.25,9.66.57,3.32,1.76,6.53,3.55,9.62,3.73,6.42,8.88,10.53,15.44,12.33,6.56,1.8,13.38,1.37,20.48-1.26l6.98,18.6c-5.2,2.03-10.54,3.07-16.03,3.12-5.48.05-10.79-.83-15.92-2.65-5.13-1.82-9.9-4.59-14.31-8.33-4.41-3.74-8.18-8.28-11.29-13.64-3.04-5.23-5.19-10.71-6.43-16.41-1.25-5.71-1.44-11.27-.59-16.68.85-5.4,2.92-10.51,6.19-15.32,3.27-4.82,7.85-8.9,13.72-12.26,4.08-2.34,8.16-3.97,12.26-4.89,4.1-.93,8.25-1.35,12.43-1.3,4.19.06,8.42.53,12.68,1.42,4.27.88,8.59,1.9,12.93,3.06l64.13,17.97-29.25-50.29h-79.58v-19.16l58.54-57.7c4.42-4.53,8.23-9.27,11.41-14.21,3.18-4.95,4.78-10.51,4.78-16.69,0-3.84-.7-7.32-2.08-10.41-1.38-3.09-3.24-5.74-5.6-7.94-2.36-2.19-5.13-3.88-8.31-5.05-3.18-1.16-6.57-1.75-10.17-1.75-7.47,0-13.63,2.37-18.47,7.11-4.85,4.74-7.89,10.82-9.14,18.24l-19.72-3.3c.83-5.49,2.59-10.61,5.3-15.35,2.69-4.74,6.12-8.86,10.27-12.36,4.15-3.51,8.96-6.22,14.42-8.14,5.47-1.92,11.31-2.88,17.54-2.88s11.93.89,17.54,2.68c5.61,1.79,10.55,4.4,14.84,7.83,4.29,3.44,7.71,7.77,10.27,12.98,2.56,5.23,3.84,11.2,3.84,17.93,0,4.67-.63,9-1.87,12.98-1.25,3.99-2.94,7.76-5.09,11.33-2.15,3.58-4.67,6.98-7.58,10.2-2.9,3.23-5.95,6.43-9.13,9.58l-47.74,46.15h54.08l43.07-74.06,16.72,9.58,21.06,79.17c1.75,6.07,3.98,11.71,6.7,16.92,2.73,5.21,6.78,9.36,12.17,12.45,3.36,1.92,6.74,3.06,10.12,3.42,3.39.35,6.63.06,9.72-.85,3.09-.93,5.95-2.47,8.55-4.61,2.61-2.16,4.82-4.78,6.61-7.87,3.74-6.42,4.75-12.91,3.03-19.43-1.71-6.53-5.49-12.19-11.34-16.97l12.74-15.31c4.37,3.46,7.96,7.54,10.75,12.22,2.79,4.69,4.67,9.69,5.65,15.02.98,5.32.94,10.81-.12,16.47M257.36,24.51c-125.88,0-227.92,101.3-227.92,226.27s102.05,226.27,227.92,226.27,227.92-101.3,227.92-226.27S383.23,24.51,257.36,24.51"/><g fill="currentColor"><g class="sub"><path d="M590.13,370.51v-.22c0-22.51,16.97-40.95,41.29-40.95,14.93,0,23.87,4.97,31.22,12.21l-11.08,12.78c-6.11-5.55-12.33-8.94-20.25-8.94-13.35,0-22.96,11.09-22.96,24.66v.23c0,13.57,9.39,24.88,22.96,24.88,9.05,0,14.59-3.62,20.81-9.27l11.09,11.2c-8.14,8.71-17.19,14.14-32.47,14.14-23.3,0-40.61-17.99-40.61-40.73Z"/><path d="M758.47,330.69h36.2c10.07,0,17.88,2.83,23.08,8.03,4.41,4.41,6.79,10.63,6.79,18.1v.23c0,12.78-6.9,20.81-16.97,24.54l19.34,28.28h-20.36l-16.97-25.34h-13.69v25.34h-17.42v-79.18ZM793.54,369.15c8.48,0,13.35-4.52,13.35-11.2v-.23c0-7.47-5.2-11.31-13.69-11.31h-17.31v22.73h17.65Z"/><path d="M921.61,330.69h59.72v15.5h-42.42v16.06h37.33v15.5h-37.33v16.63h42.98v15.5h-60.29v-79.18Z"/><path d="M1105.9,330.13h16.07l33.93,79.74h-18.21l-7.24-17.76h-33.48l-7.24,17.76h-17.76l33.93-79.74ZM1124.22,376.73l-10.52-25.68-10.52,25.68h21.04Z"/><path d="M1257.72,346.76h-24.09v-16.07h65.6v16.07h-24.09v63.12h-17.42v-63.12Z"/><path d="M1394.73,330.69h17.42v79.18h-17.42v-79.18Z"/><path d="M1506.54,330.69h19.23l20.7,55.77,20.7-55.77h18.78l-32.01,79.75h-15.38l-32.01-79.75Z"/><path d="M1679.51,330.69h59.72v15.5h-42.42v16.06h37.33v15.5h-37.33v16.63h42.98v15.5h-60.29v-79.18Z"/></g><path d="M606.94,140.32h-46.52v-31.01h126.66v31.01h-46.52v121.85h-33.63v-121.85Z"/><path d="M701.08,109.31h36.03l31.67,103.51,34.29-103.95h28.83l34.28,103.95,31.66-103.51h35.16l-52.19,153.96h-29.27l-34.5-100.02-34.51,100.02h-29.26l-52.19-153.96Z"/><path d="M942.42,186.18v-.44c0-43.46,34.29-79.05,81.46-79.05s81.01,35.16,81.01,78.61v.44c0,43.46-34.28,79.05-81.45,79.05s-81.02-35.16-81.02-78.61ZM1069.73,186.18v-.44c0-26.2-19.22-48.04-46.3-48.04s-45.86,21.4-45.86,47.61v.44c0,26.2,19.22,48.04,46.3,48.04s45.86-21.4,45.86-47.61Z"/><path d="M1178.51,125.26h-51.32v-15.94h120.11v15.94h-51.32v136.92h-17.47V125.26Z"/><path d="M1262.38,186.18v-.44c0-42.14,31.67-79.05,78.18-79.05s77.74,36.47,77.74,78.61v.44c0,42.14-31.66,79.05-78.18,79.05s-77.74-36.47-77.74-78.61ZM1400.4,186.18v-.44c0-34.72-25.33-63.11-60.27-63.11s-59.83,27.95-59.83,62.67v.44c0,34.72,25.33,63.11,60.27,63.11s59.83-27.95,59.83-62.67Z"/><path d="M1454.8,109.31h16.16l96.3,122.51v-122.51h16.81v152.86h-13.76l-98.71-125.35v125.35h-16.82V109.31Z"/><path d="M1627.34,109.31h110.5v15.72h-93.25v52.19h83.42v15.72h-83.42v53.5h94.34v15.72h-111.59V109.31Z"/></g></svg>
+    <h1>TwoTone Cleaner</h1>
+    <p class="lede">Remove the hidden tags that tell platforms a file was AI-made, then check that nothing is left. Everything runs in this browser.</p>
+    <nav role="tablist" aria-label="Mode">
+      <button role="tab" id="t-clean" aria-controls="p-clean" aria-selected="true">Clean</button>
+      <button role="tab" id="t-check" aria-controls="p-check" aria-selected="false">Check</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="p-clean" role="tabpanel" aria-labelledby="t-clean">
+    <div class="intro"><p>Every metadata block is taken out of the file as it is. No re-encoding, no quality loss, no upload.</p></div>
+    <button class="drop" id="d-clean" type="button">
+      <svg viewBox="0 0 120 92" aria-hidden="true"><rect x="8" y="10" width="76" height="64" rx="8" fill="none" stroke="currentColor" stroke-width="3" opacity=".75"/><circle cx="62" cy="30" r="7" fill="#bacc32"/><path d="M12 66 34 44l14 14 10-8 22 20" fill="none" stroke="#0181c1" stroke-width="3" stroke-linejoin="round"/><g fill="none" stroke-width="3" stroke-linecap="round"><path d="M92 26h22" stroke="#bacc32"/><path d="M96 40h18" stroke="currentColor" opacity=".5"/><path d="M92 54h22" stroke="currentColor" opacity=".25"/></g></svg>
+      <strong>Drop up to 25 images or one video</strong>
+      <span>or click to choose. Nothing leaves this browser.</span>
+    </button>
+    <input type="file" id="f-clean" multiple hidden accept=".jpg,.jpeg,.png,.webp,.avif,.gif,.heic,.heif,.mp4,.m4v,.mov,image/*,video/mp4,video/quicktime">
+    <p class="fine">JPG, PNG, WebP, AVIF, GIF, HEIC and HEIF up to 50 MB each, 25 per batch. MP4, M4V and MOV up to 2 GB, one at a time.</p>
+    <div class="bar" id="bar-clean" hidden>
+      <h2 id="sum-clean">Cleaned files</h2>
+      <div class="btns"><button class="btn" id="zip" type="button">Save all as ZIP</button><button class="btn ghost" id="clr-clean" type="button">Clear</button></div>
+    </div>
+    <ul class="rows" id="l-clean"></ul>
+  </section>
+
+  <section id="p-check" role="tabpanel" aria-labelledby="t-check" hidden>
+    <div class="intro"><p>See what's inside a file before or after cleaning. Nothing is changed and nothing downloads.</p><p class="fine" style="margin:0">No file handy? <button class="linkish" id="sample" type="button">Try a sample AI image</button></p></div>
+    <button class="drop" id="d-check" type="button">
+      <svg viewBox="0 0 120 92" aria-hidden="true"><rect x="8" y="10" width="76" height="64" rx="8" fill="none" stroke="currentColor" stroke-width="3" opacity=".75"/><circle cx="62" cy="30" r="7" fill="#bacc32"/><path d="M12 66 34 44l14 14 10-8 22 20" fill="none" stroke="#0181c1" stroke-width="3" stroke-linejoin="round"/><g fill="none" stroke-width="3" stroke-linecap="round"><path d="M92 26h22" stroke="#bacc32"/><path d="M96 40h18" stroke="currentColor" opacity=".5"/><path d="M92 54h22" stroke="currentColor" opacity=".25"/></g></svg>
+      <strong>Drop images or a video to see what's inside</strong>
+      <span>or click to choose. Nothing is modified.</span>
+    </button>
+    <input type="file" id="f-check" multiple hidden accept=".jpg,.jpeg,.png,.webp,.avif,.gif,.heic,.heif,.mp4,.m4v,.mov,image/*,video/mp4,video/quicktime">
+    <p class="fine">Same formats and limits as Clean. Check reads tags in the file; it does not judge the picture itself.</p>
+    <div class="bar" id="bar-check" hidden>
+      <h2 id="sum-check">Checked files</h2>
+      <div class="btns"><button class="btn" id="clean-all" type="button">Clean all of these</button><button class="btn ghost" id="clr-check" type="button">Clear</button></div>
+    </div>
+    <ul class="rows" id="l-check"></ul>
+  </section>
+
+  <section class="notes" aria-label="About this tool">
+    <div>
+      <h2>What gets removed</h2>
+      <ul>
+        <li><b>EXIF:</b> camera, lens, serial numbers, GPS location, capture dates, software.</li>
+        <li><b>XMP, IPTC and Photoshop blocks,</b> including the DigitalSourceType flag that marks a file as made by a generative model.</li>
+        <li><b>C2PA Content Credentials</b> and their signatures.</li>
+        <li><b>PNG prompt and workflow text</b> from Stable Diffusion, ComfyUI, NovelAI and others.</li>
+        <li><b>Video:</b> make and model, GPS, encoder names, QuickTime and XMP metadata, timed metadata tracks. Recording dates are zeroed.</li>
+        <li><b>Anything appended</b> after the end of the image.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What it can't do</h2>
+      <ul>
+        <li><b>Watermarks in the pixels</b> (SynthID and similar) are part of the picture. Removing them means re-encoding, so they stay.</li>
+        <li><b>It doesn't judge the picture.</b> “No AI tag” means no tag was found, not that a person made it.</li>
+        <li><b>It keeps what's needed to display correctly:</b> the colour profile and, for JPEG, the rotation flag.</li>
+        <li><b>Not supported:</b> TIFF, RAW, BMP, SVG, PDF, WebM, MKV, AVI and fragmented MP4.</li>
+        <li><b>No history.</b> Refreshing the page clears everything.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><svg class="logo " viewBox="0 0 1788.47 500.46" role="img" aria-label="TwoTone Creative"><path fill="#b9cb33" d="M406.18,269.53c-1.05,5.66-3.14,11.17-6.26,16.53-3.04,5.23-6.74,9.81-11.1,13.73-4.36,3.93-9.11,6.87-14.25,8.85-5.14,1.97-10.62,2.75-16.46,2.34-5.84-.41-11.69-2.3-17.56-5.66-4.08-2.34-7.54-5.04-10.39-8.1-2.86-3.07-5.3-6.41-7.34-10.04-2.05-3.63-3.75-7.5-5.12-11.61-1.36-4.11-2.62-8.33-3.79-12.64l-16.39-64.13-30.35,52.15h0l42.02,72.21-16.71,9.58-79.59-21.48c-6.17-1.53-12.21-2.44-18.11-2.7-5.91-.26-11.56,1.15-16.95,4.24-3.36,1.92-6.04,4.26-8.04,6.98-2.01,2.74-3.38,5.67-4.12,8.79-.74,3.12-.82,6.34-.25,9.66.57,3.32,1.76,6.53,3.55,9.62,3.73,6.42,8.88,10.53,15.44,12.33,6.56,1.8,13.38,1.37,20.48-1.26l6.98,18.6c-5.2,2.03-10.54,3.07-16.03,3.12-5.48.05-10.79-.83-15.92-2.65-5.13-1.82-9.9-4.59-14.31-8.33-4.41-3.74-8.18-8.28-11.29-13.64-3.04-5.23-5.19-10.71-6.43-16.41-1.25-5.71-1.44-11.27-.59-16.68.85-5.4,2.92-10.51,6.19-15.32,3.27-4.82,7.85-8.9,13.72-12.26,4.08-2.34,8.16-3.97,12.26-4.89,4.1-.93,8.25-1.35,12.43-1.3,4.19.06,8.42.53,12.68,1.42,4.27.88,8.59,1.9,12.93,3.06l64.13,17.97-29.25-50.29h-79.58v-19.16l58.54-57.7c4.42-4.53,8.23-9.27,11.41-14.21,3.18-4.95,4.78-10.51,4.78-16.69,0-3.84-.7-7.32-2.08-10.41-1.38-3.09-3.24-5.74-5.6-7.94-2.36-2.19-5.13-3.88-8.31-5.05-3.18-1.16-6.57-1.75-10.17-1.75-7.47,0-13.63,2.37-18.47,7.11-4.85,4.74-7.89,10.82-9.14,18.24l-19.72-3.3c.83-5.49,2.59-10.61,5.3-15.35,2.69-4.74,6.12-8.86,10.27-12.36,4.15-3.51,8.96-6.22,14.42-8.14,5.47-1.92,11.31-2.88,17.54-2.88s11.93.89,17.54,2.68c5.61,1.79,10.55,4.4,14.84,7.83,4.29,3.44,7.71,7.77,10.27,12.98,2.56,5.23,3.84,11.2,3.84,17.93,0,4.67-.63,9-1.87,12.98-1.25,3.99-2.94,7.76-5.09,11.33-2.15,3.58-4.67,6.98-7.58,10.2-2.9,3.23-5.95,6.43-9.13,9.58l-47.74,46.15h54.08l43.07-74.06,16.72,9.58,21.06,79.17c1.75,6.07,3.98,11.71,6.7,16.92,2.73,5.21,6.78,9.36,12.17,12.45,3.36,1.92,6.74,3.06,10.12,3.42,3.39.35,6.63.06,9.72-.85,3.09-.93,5.95-2.47,8.55-4.61,2.61-2.16,4.82-4.78,6.61-7.87,3.74-6.42,4.75-12.91,3.03-19.43-1.71-6.53-5.49-12.19-11.34-16.97l12.74-15.31c4.37,3.46,7.96,7.54,10.75,12.22,2.79,4.69,4.67,9.69,5.65,15.02.98,5.32.94,10.81-.12,16.47M257.36,24.51c-125.88,0-227.92,101.3-227.92,226.27s102.05,226.27,227.92,226.27,227.92-101.3,227.92-226.27S383.23,24.51,257.36,24.51"/><g fill="currentColor"><g class="sub"><path d="M590.13,370.51v-.22c0-22.51,16.97-40.95,41.29-40.95,14.93,0,23.87,4.97,31.22,12.21l-11.08,12.78c-6.11-5.55-12.33-8.94-20.25-8.94-13.35,0-22.96,11.09-22.96,24.66v.23c0,13.57,9.39,24.88,22.96,24.88,9.05,0,14.59-3.62,20.81-9.27l11.09,11.2c-8.14,8.71-17.19,14.14-32.47,14.14-23.3,0-40.61-17.99-40.61-40.73Z"/><path d="M758.47,330.69h36.2c10.07,0,17.88,2.83,23.08,8.03,4.41,4.41,6.79,10.63,6.79,18.1v.23c0,12.78-6.9,20.81-16.97,24.54l19.34,28.28h-20.36l-16.97-25.34h-13.69v25.34h-17.42v-79.18ZM793.54,369.15c8.48,0,13.35-4.52,13.35-11.2v-.23c0-7.47-5.2-11.31-13.69-11.31h-17.31v22.73h17.65Z"/><path d="M921.61,330.69h59.72v15.5h-42.42v16.06h37.33v15.5h-37.33v16.63h42.98v15.5h-60.29v-79.18Z"/><path d="M1105.9,330.13h16.07l33.93,79.74h-18.21l-7.24-17.76h-33.48l-7.24,17.76h-17.76l33.93-79.74ZM1124.22,376.73l-10.52-25.68-10.52,25.68h21.04Z"/><path d="M1257.72,346.76h-24.09v-16.07h65.6v16.07h-24.09v63.12h-17.42v-63.12Z"/><path d="M1394.73,330.69h17.42v79.18h-17.42v-79.18Z"/><path d="M1506.54,330.69h19.23l20.7,55.77,20.7-55.77h18.78l-32.01,79.75h-15.38l-32.01-79.75Z"/><path d="M1679.51,330.69h59.72v15.5h-42.42v16.06h37.33v15.5h-37.33v16.63h42.98v15.5h-60.29v-79.18Z"/></g><path d="M606.94,140.32h-46.52v-31.01h126.66v31.01h-46.52v121.85h-33.63v-121.85Z"/><path d="M701.08,109.31h36.03l31.67,103.51,34.29-103.95h28.83l34.28,103.95,31.66-103.51h35.16l-52.19,153.96h-29.27l-34.5-100.02-34.51,100.02h-29.26l-52.19-153.96Z"/><path d="M942.42,186.18v-.44c0-43.46,34.29-79.05,81.46-79.05s81.01,35.16,81.01,78.61v.44c0,43.46-34.28,79.05-81.45,79.05s-81.02-35.16-81.02-78.61ZM1069.73,186.18v-.44c0-26.2-19.22-48.04-46.3-48.04s-45.86,21.4-45.86,47.61v.44c0,26.2,19.22,48.04,46.3,48.04s45.86-21.4,45.86-47.61Z"/><path d="M1178.51,125.26h-51.32v-15.94h120.11v15.94h-51.32v136.92h-17.47V125.26Z"/><path d="M1262.38,186.18v-.44c0-42.14,31.67-79.05,78.18-79.05s77.74,36.47,77.74,78.61v.44c0,42.14-31.66,79.05-78.18,79.05s-77.74-36.47-77.74-78.61ZM1400.4,186.18v-.44c0-34.72-25.33-63.11-60.27-63.11s-59.83,27.95-59.83,62.67v.44c0,34.72,25.33,63.11,60.27,63.11s59.83-27.95,59.83-62.67Z"/><path d="M1454.8,109.31h16.16l96.3,122.51v-122.51h16.81v152.86h-13.76l-98.71-125.35v125.35h-16.82V109.31Z"/><path d="M1627.34,109.31h110.5v15.72h-93.25v52.19h83.42v15.72h-83.42v53.5h94.34v15.72h-111.59V109.31Z"/></g></svg><span>A TwoTone Creative internal tool · twotonecreative.com</span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+'use strict';
+/* ---------- bytes ---------- */
+const $=s=>document.querySelector(s);
+const utf8=new TextDecoder(),latin=new TextDecoder('latin1'),enc=new TextEncoder();
+const S=(b,o,n)=>{let s='';for(let i=0;i<n&&o+i<b.length;i++)s+=String.fromCharCode(b[o+i]);return s};
+const u16=(b,o)=>b[o]<<8|b[o+1];
+const u32=(b,o)=>((b[o]<<24)|(b[o+1]<<16)|(b[o+2]<<8)|b[o+3])>>>0;
+const u32le=(b,o)=>((b[o+3]<<24)|(b[o+2]<<16)|(b[o+1]<<8)|b[o])>>>0;
+const u64=(b,o)=>u32(b,o)*4294967296+u32(b,o+4);
+const w16=(b,o,v)=>{b[o]=v>>>8&255;b[o+1]=v&255};
+const w32=(b,o,v)=>{b[o]=v>>>24&255;b[o+1]=v>>>16&255;b[o+2]=v>>>8&255;b[o+3]=v&255};
+const w32le=(b,o,v)=>{b[o]=v&255;b[o+1]=v>>>8&255;b[o+2]=v>>>16&255;b[o+3]=v>>>24&255};
+const w64=(b,o,v)=>{w32(b,o,Math.floor(v/4294967296));w32(b,o+4,v>>>0)};
+const rN=(b,o,n)=>{if(n===0)return 0;if(n===2)return u16(b,o);if(n===4)return u32(b,o);if(n===8)return u64(b,o);throw new Error('Unusual field size in the file index.')};
+const wN=(b,o,n,v)=>{if(n===2)w16(b,o,v);else if(n===4)w32(b,o,v);else if(n===8)w64(b,o,v)};
+const cat=a=>{let n=0;for(const x of a)n+=x.length;const o=new Uint8Array(n);let p=0;for(const x of a){o.set(x,p);p+=x.length}return o};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const kb=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(n<10240?1:0)+' KB':n<1073741824?(n/1048576).toFixed(1)+' MB':(n/1073741824).toFixed(2)+' GB';
+const read=async(blob,o,n)=>new Uint8Array(await blob.slice(o,o+n).arrayBuffer());
+const clip=(s,n=200)=>{s=String(s).replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g,'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n)+'…':s};
+const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+const CRC=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRC[n]=c>>>0}
+const crcRun=(u,c)=>{for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return c>>>0};
+const crc=u=>(crcRun(u,0xFFFFFFFF)^0xFFFFFFFF)>>>0;
+
+/* ---------- report ---------- */
+const GEN=[['OpenAI',/openai/i],['DALL·E',/dall[·\-\s.]?e\b/i],['ChatGPT',/chatgpt|gpt-?4o|gpt-image/i],['Sora',/\bsora\b/i],['Midjourney',/midjourney/i],['Stable Diffusion',/stable[\s_-]?diffusion|\bsdxl\b|sd_xl/i],['Stability AI',/stability[\s.]?ai/i],['ComfyUI',/comfyui/i],['Automatic1111',/automatic1111|sd-webui/i],['NovelAI',/novelai/i],['Adobe Firefly',/firefly/i],['Flux',/\bflux(\.1)?\b|black forest labs/i],['Google Imagen',/\bimagen\b/i],['Google Gemini',/gemini/i],['Google Veo',/\bveo\s?\d/i],['Ideogram',/ideogram/i],['Leonardo.Ai',/leonardo[\s.]?ai/i],['Runway',/runwayml|\brunway\s(gen|ml)/i],['Microsoft Designer / Copilot',/bing image creator|microsoft designer|copilot/i],['Meta AI',/meta ai\b|imagine with meta/i],['Grok',/\bgrok\b|\bxai\b|aurora by xai/i],['Kling',/\bkling\b/i],['Luma',/luma\s?ai|dream machine/i],['Pika',/\bpika\s?(labs|art)?\b/i],['Krea',/\bkrea\b/i],['Canva Magic Media',/magic media/i],['Fooocus',/fooocus/i],['InvokeAI',/invokeai/i],['AIGC label',/\bAIGC\b/]];
+const DST_AI=/(compositeWithTrainedAlgorithmicMedia|trainedAlgorithmicMedia|algorithmicMedia|compositeSynthetic|algorithmicallyEnhanced)/i;
+const newRep=fmt=>({fmt,groups:[],ai:[],text:''});
+function grp(rep,title,o={}){const g={title,fields:o.fields||[],kept:!!o.kept,size:o.size||0};rep.groups.push(g);if(!g.kept)rep.text+='\n'+(o.text||'')+'\n'+g.fields.map(f=>f[1]).join('\n');return g}
+function finish(rep){
+  const m=rep.text.match(DST_AI);if(m)rep.ai.unshift('Source type is “'+m[1]+'”, the standard flag for generative-AI images');
+  for(const[n,r]of GEN)if(r.test(rep.text))rep.ai.push('Names '+n);
+  rep.ai=[...new Set(rep.ai)];
+  rep.verdict=rep.ai.length?'ai':rep.groups.some(g=>!g.kept)?'meta':'none';
+  return rep}
+
+/* ---------- EXIF / TIFF ---------- */
+const TAGS={0x010E:'Description',0x010F:'Make',0x0110:'Model',0x0131:'Software',0x0132:'Date modified',0x013B:'Artist',0x013C:'Host computer',0x8298:'Copyright',0x9003:'Date taken',0x9004:'Date digitized',0x9010:'Time zone',0xA430:'Camera owner',0xA431:'Body serial number',0xA433:'Lens make',0xA434:'Lens model',0xA435:'Lens serial number',0xA420:'Image unique ID',0x9286:'User comment',0x927C:'Maker notes',0x829A:'Exposure',0x829D:'F-number',0x8827:'ISO',0x920A:'Focal length',0x9C9B:'Title',0x9C9C:'Comment',0x9C9D:'Author',0x9C9E:'Keywords',0x9C9F:'Subject',0x02BC:'Embedded XMP',0x83BB:'Embedded IPTC',0x0112:'Orientation'};
+const ORI={1:'Normal',2:'Mirrored',3:'Rotated 180°',4:'Flipped',5:'Mirrored and rotated',6:'Rotated 90° clockwise',7:'Mirrored and rotated',8:'Rotated 90° counter-clockwise'};
+const SZ=[0,1,1,2,4,8,1,1,2,4,8,4,8];
+function parseTiff(b,s,e){
+  if(e-s<8)throw new Error('short');
+  const le=b[s]===0x49;
+  const r16=o=>le?b[o]|b[o+1]<<8:u16(b,o);
+  const r32=o=>le?u32le(b,o):u32(b,o);
+  if(r16(s+2)!==42)throw new Error('not tiff');
+  const ifds={ifd0:[],exif:[],gps:[],ifd1:[]},seen=new Set();let count=0;
+  const ifd=(off,name)=>{const o=s+off;if(!off||o+2>e||seen.has(o))return 0;seen.add(o);const n=r16(o);
+    for(let i=0;i<n;i++){const q=o+2+i*12;if(q+12>e)break;const tag=r16(q),type=r16(q+2),cnt=r32(q+4),tot=(SZ[type]||1)*cnt,vo=tot<=4?q+8:s+r32(q+8);count++;if(vo+tot>e||tot>1e7)continue;ifds[name].push({tag,type,cnt,vo,tot})}
+    return o+2+n*12+4<=e?r32(o+2+n*12):0};
+  const next=ifd(r32(s+4),'ifd0');
+  for(const x of ifds.ifd0){if(x.tag===0x8769)ifd(r32(x.vo),'exif');if(x.tag===0x8825)ifd(r32(x.vo),'gps')}
+  for(const x of ifds.exif)if(x.tag===0xA005)count--;
+  if(next)ifd(next,'ifd1');
+  const val=x=>{const{tag,type,cnt,vo}=x;
+    if(tag===0x927C||tag===0x02BC||tag===0x83BB)return kb(x.tot);
+    if(tag>=0x9C9B&&tag<=0x9C9F)return clip(new TextDecoder('utf-16le').decode(b.subarray(vo,vo+cnt)).replace(/\0+$/,''));
+    if(tag===0x9286){const cs=S(b,vo,8),body=b.subarray(vo+8,vo+cnt);return clip(cs.startsWith('UNICODE')?new TextDecoder(le?'utf-16le':'utf-16be').decode(body):utf8.decode(body))}
+    if(type===2)return clip(utf8.decode(b.subarray(vo,vo+cnt)).replace(/\0[\s\S]*$/,''));
+    const a=[];for(let i=0;i<Math.min(cnt,8);i++){
+      if(type===3)a.push(r16(vo+i*2));else if(type===4||type===9)a.push(r32(vo+i*4));
+      else if(type===5||type===10){const n=r32(vo+i*8),d=r32(vo+i*8+4);a.push(d?+(n/d).toFixed(4):0)}else return cnt+' bytes'}
+    if(tag===0x829A&&a[0]>0&&a[0]<1)return '1/'+Math.round(1/a[0])+' s';
+    return a.join(', ')+(cnt>8?' …':'')};
+  const fields=[];let other=0,orientation=1;
+  for(const x of[...ifds.ifd0,...ifds.exif]){
+    if(x.tag===0x0112){orientation=r16(x.vo);continue}
+    if(x.tag===0x8769||x.tag===0x8825||x.tag===0xA005)continue;
+    const n=TAGS[x.tag];if(!n){other++;continue}
+    const v=val(x);if(v!=='')fields.push([n,v])}
+  if(ifds.gps.length){const g={};for(const x of ifds.gps)g[x.tag]=x;
+    const dms=x=>{if(!x||x.cnt<3)return null;const p=[0,1,2].map(i=>{const n=r32(x.vo+i*8),d=r32(x.vo+i*8+4);return d?n/d:0});return p[0]+p[1]/60+p[2]/3600};
+    const ref=t=>g[t]?String.fromCharCode(b[g[t].vo]):'';
+    let la=dms(g[2]),lo=dms(g[4]);
+    if(la!=null&&lo!=null){if(ref(1)==='S')la=-la;if(ref(3)==='W')lo=-lo;fields.unshift(['GPS location',la.toFixed(5)+', '+lo.toFixed(5)])}
+    else fields.unshift(['GPS block','Present ('+ifds.gps.length+' fields)']);
+    if(g[6]){const n=r32(g[6].vo),d=r32(g[6].vo+4);if(d)fields.push(['Altitude',(n/d).toFixed(1)+' m'])}}
+  if(orientation>1)fields.push(['Orientation',ORI[orientation]||String(orientation)]);
+  if(next)fields.push(['Embedded thumbnail','Yes']);
+  if(other)fields.push(['Other technical fields',String(other)]);
+  const onlyOrient=count===1&&ifds.ifd0.length===1&&ifds.ifd0[0].tag===0x0112&&!next;
+  return{fields,orientation,onlyOrient}}
+const orientTiff=o=>new Uint8Array([0x4D,0x4D,0,42,0,0,0,8,0,1,0x01,0x12,0,3,0,0,0,1,0,o,0,0,0,0,0,0]);
+function exifGroup(rep,b,s,e,size){
+  let t;try{t=parseTiff(b,s,e)}catch{return grp(rep,'EXIF',{fields:[['Note','Present but unreadable']],size})}
+  if(t.onlyOrient)return grp(rep,'Rotation flag',{kept:true,fields:[['Orientation',ORI[t.orientation]||String(t.orientation)]]});
+  return grp(rep,'EXIF',{fields:t.fields,size})}
+
+/* ---------- XMP, IPTC, C2PA ---------- */
+const XPRI=['Iptc4xmpExt:DigitalSourceType','photoshop:DigitalSourceType','xmp:CreatorTool','Iptc4xmpExt:AISystemUsed','Iptc4xmpExt:AISystemVersionUsed','Iptc4xmpExt:AIPromptInformation','dc:creator','photoshop:Credit','dc:rights','xmp:CreateDate','tiff:Make','tiff:Model'];
+function xmpFields(x){
+  const f=[],seen=new Set();
+  const add=(k,v)=>{v=clip(v);if(!v||seen.has(k))return;seen.add(k);f.push([k,v])};
+  for(const m of x.matchAll(/<([A-Za-z][\w-]*:DigitalSourceType)[^>]*?rdf:resource="([^"]+)"/g))add(m[1],m[2]);
+  for(const m of x.matchAll(/([A-Za-z][\w-]*:[A-Za-z][\w-]*)="([^"]*)"/g))if(!/^(xmlns|rdf|x|xml|stEvt|stRef):/.test(m[1])&&!/InstanceID|DocumentID/.test(m[1]))add(m[1],m[2]);
+  for(const m of x.matchAll(/<([A-Za-z][\w-]*:[A-Za-z][\w-]*)(?:\s[^>]*)?>\s*<rdf:(?:Alt|Seq|Bag)>([\s\S]*?)<\/rdf:(?:Alt|Seq|Bag)>/g))add(m[1],[...m[2].matchAll(/<rdf:li[^>]*>([^<]*)<\/rdf:li>/g)].map(y=>y[1]).join(', '));
+  for(const m of x.matchAll(/<([A-Za-z][\w-]*:[A-Za-z][\w-]*)(?:\s[^>]*)?>([^<]+)<\/\1>/g))if(!/^(rdf|x|stEvt|stRef):/.test(m[1])&&!/InstanceID|DocumentID/.test(m[1]))add(m[1],m[2]);
+  const pr=k=>{const i=XPRI.indexOf(k);return i<0?99:i};
+  f.sort((a,b)=>pr(a[0])-pr(b[0]));
+  if(f.length>30){const n=f.length-30;f.length=30;f.push(['More fields',String(n)])}
+  return f}
+const xmpGroup=(rep,x,size,title='XMP')=>grp(rep,title,{fields:xmpFields(x),size,text:x});
+const IPTC={5:'Title',12:'Subject',15:'Category',25:'Keywords',40:'Instructions',55:'Date created',65:'Program',70:'Program version',80:'By-line',85:'By-line title',90:'City',95:'State',101:'Country',105:'Headline',110:'Credit',115:'Source',116:'Copyright',120:'Caption',122:'Caption writer'};
+function psFields(b,s,e){
+  const f=[];let p=s,n=0;if(S(b,p,14)==='Photoshop 3.0\0')p+=14;
+  while(p+12<=e&&S(b,p,4)==='8BIM'){const id=u16(b,p+4);let q=p+6;const nl=b[q];q+=1+nl;if((1+nl)&1)q++;const z=u32(b,q);q+=4;
+    if(id===0x0404){const kw=[];let r=q;while(r+5<=q+z&&b[r]===0x1C){const rec=b[r+1],ds=b[r+2],l=u16(b,r+3);const v=clip(utf8.decode(b.subarray(r+5,r+5+l)));if(rec===2&&IPTC[ds]){if(ds===25)kw.push(v);else f.push([IPTC[ds],v])}r+=5+(l&0x7FFF)}if(kw.length)f.push(['Keywords',clip(kw.join(', '))])}
+    else n++;p=q+z+(z&1)}
+  if(n)f.push(['Other Photoshop resources',String(n)]);return f}
+function cborText(b,p){const h=b[p];let l,s;if(h>=0x60&&h<0x78){l=h-0x60;s=p+1}else if(h===0x78){l=b[p+1];s=p+2}else if(h===0x79){l=u16(b,p+1);s=p+3}else return '';return clip(utf8.decode(b.subarray(s,s+l)))}
+function c2paInfo(b){
+  const t=latin.decode(b),f=[];
+  let i=-1;while((i=t.indexOf('claim_generator',i+1))>=0){if(t[i+15]==='_'){const j=t.indexOf('name',i);if(j>0&&j-i<48){const v=cborText(b,j+4);if(v){f.push(['Generator',v]);break}}}else{const v=cborText(b,i+15);if(v){f.push(['Made with',v]);break}}}
+  const orgs=new Set();for(let k=0;k+7<b.length;k++){if(b[k]===6&&b[k+1]===3&&b[k+2]===0x55&&b[k+3]===4&&(b[k+4]===10||b[k+4]===3)&&[12,19,20,22].includes(b[k+5])&&b[k+6]<128){const v=clip(utf8.decode(b.subarray(k+7,k+7+b[k+6])));if(v)orgs.add(v)}}
+  if(orgs.size)f.push(['Signed by',[...orgs].slice(0,6).join(', ')]);
+  const acts=[...new Set([...t.matchAll(/c2pa\.(created|opened|placed|edited|converted|cropped|filtered|color_adjustments|drawing|resized|transcoded|published|removed|repackaged|watermarked)\b/g)].map(m=>m[1].replace('_',' ')))];
+  if(acts.length)f.push(['Actions',acts.join(', ')]);
+  const d=t.match(/digitalsourcetype\/(\w+)/i);if(d)f.push(['Source type',d[1]]);
+  return{fields:f,text:f.map(x=>x[1]).join('\n')}}
+function c2paGroup(rep,b,size){const c=c2paInfo(b);if(!c.fields.length)c.fields.push(['Size',kb(size)]);grp(rep,'C2PA Content Credentials',{fields:c.fields,size,text:c.text})}
+
+/* ---------- JPEG ---------- */
+function classJ(b,g){
+  const m=g.m,P=g.ps,id=S(b,P,Math.min(40,g.e-P));
+  if(m===0xE0){if(id.startsWith('JFIF\0')){g.label='JFIF';g.k=(g.e-P>=14&&(b[P+12]||b[P+13]))?'jfif':'keep'}else{g.k='drop';g.label=id.startsWith('JFXX')?'JFIF thumbnail':'APP0 block'}return}
+  if(m===0xE1){g.k='drop';if(id.startsWith('Exif\0')){g.label='EXIF';g.t=P+6;try{if(parseTiff(b,P+6,g.e).onlyOrient)g.k='keep'}catch{}}else if(id.startsWith('http://ns.adobe.com/xap/1.0/\0')){g.label='XMP';g.x=P+29}else if(id.startsWith('http://ns.adobe.com/xmp/extension/\0')){g.label='Extended XMP';g.x=P+75}else g.label='APP1 block';return}
+  if(m===0xE2){if(id.startsWith('ICC_PROFILE\0')){g.k='keep';g.label='ICC'}else{g.k='drop';g.label=id.startsWith('MPF\0')?'Multi-picture index':'APP2 block'}return}
+  if(m===0xEE&&id.startsWith('Adobe')){g.k='keep';return}
+  if(m===0xED){g.k='drop';g.label='Photoshop / IPTC';return}
+  if(m===0xEB){g.k='drop';g.label=latin.decode(b.subarray(P,Math.min(g.e,P+200))).includes('c2pa')?'C2PA':'JUMBF block';return}
+  if(m>=0xE3&&m<=0xEF){const n=id.match(/^[\x20-\x7e]{3,}/);g.k='drop';g.label='APP'+(m-0xE0)+' block'+(n?' ('+clip(n[0],24)+')':'');return}
+  if(m===0xFE){g.k='drop';g.label='Comment'}}
+function walkJPEG(b){
+  const segs=[{s:0,e:2,k:'keep'}];let p=2;
+  while(p+1<b.length){
+    if(b[p]!==0xFF)break;const m=b[p+1];
+    if(m===0xFF){p++;continue}
+    if(m===0xD9){segs.push({s:p,e:p+2,k:'keep'});p+=2;break}
+    if((m>=0xD0&&m<=0xD7)||m===0x01){segs.push({s:p,e:p+2,k:'keep'});p+=2;continue}
+    if(p+4>b.length)break;
+    const e=p+2+u16(b,p+2);if(e>b.length||e<p+4)throw new Error('This JPEG is damaged or cut short.');
+    const g={s:p,e,m,ps:p+4,k:'keep'};classJ(b,g);segs.push(g);p=e;
+    if(m===0xDA){let q=e;while(q<b.length-1){if(b[q]===0xFF){const x=b[q+1];if(x===0||(x>=0xD0&&x<=0xD7)){q+=2;continue}if(x===0xFF){q++;continue}break}q++}if(q>=b.length-1)q=b.length;segs.push({s:e,e:q,k:'keep'});p=q}}
+  return{segs,tail:p<b.length?p:-1}}
+function cleanJPEG(b){
+  const{segs}=walkJPEG(b);let ori=1;
+  for(const g of segs)if(g.label==='EXIF'&&g.k==='drop'){try{const t=parseTiff(b,g.t,g.e);if(t.orientation>1&&t.orientation<9)ori=t.orientation}catch{}}
+  const out=[];
+  for(const g of segs){if(g.k==='keep')out.push(b.subarray(g.s,g.e));else if(g.k==='jfif'){const n=b.slice(g.s,g.s+18);n[2]=0;n[3]=16;n[16]=0;n[17]=0;out.push(n)}}
+  if(ori>1){const a=cat([new Uint8Array([0xFF,0xE1,0,34]),enc.encode('Exif\0\0'),orientTiff(ori)]);const at=segs[1]&&segs[1].label==='JFIF'?2:1;out.splice(at,0,a)}
+  return cat(out)}
+function inspectJPEG(b,rep){
+  const{segs,tail}=walkJPEG(b);let icc=0,ext='';
+  for(const g of segs){const size=g.e-g.s;
+    if(g.label==='ICC'){icc+=size;continue}
+    if(g.label==='EXIF')exifGroup(rep,b,g.t,g.e,size);
+    else if(g.label==='XMP')xmpGroup(rep,utf8.decode(b.subarray(g.x,g.e)),size);
+    else if(g.label==='Extended XMP')ext+=utf8.decode(b.subarray(g.x,g.e));
+    else if(g.label==='Photoshop / IPTC')grp(rep,'IPTC / Photoshop',{fields:psFields(b,g.ps,g.e),size});
+    else if(g.label==='C2PA'||g.label==='JUMBF block')c2paGroup(rep,b.subarray(g.ps,g.e),size);
+    else if(g.label==='Comment'){const v=utf8.decode(b.subarray(g.ps,g.e));grp(rep,'Comment',{fields:[['Text',clip(v)]],size,text:v})}
+    else if(g.k==='jfif')grp(rep,'JFIF thumbnail',{fields:[['Thumbnail',b[g.ps+12]+' × '+b[g.ps+13]+' px']],size});
+    else if(g.k==='drop'){const v=latin.decode(b.subarray(g.ps,Math.min(g.e,g.ps+4096)));grp(rep,g.label,{fields:[['Size',kb(size)]],size,text:v})}}
+  if(ext)xmpGroup(rep,ext,ext.length,'Extended XMP');
+  if(tail>=0){const n=b.length-tail;const img=b[tail]===0xFF&&b[tail+1]===0xD8;grp(rep,'Data after end of image',{fields:[['Size',kb(n)],['Looks like',img?'A second image (HDR gain map, depth map or preview)':'Unknown appended bytes']],size:n,text:latin.decode(b.subarray(tail,Math.min(b.length,tail+65536)))})}
+  if(icc)grp(rep,'Colour profile (ICC)',{kept:true,fields:[['Size',kb(icc)]]})}
+
+/* ---------- PNG ---------- */
+const PNG_KEEP=new Set('IHDR PLTE IDAT IEND tRNS cHRM gAMA iCCP sBIT sRGB bKGD pHYs cICP mDCv cLLi acTL fcTL fdAT'.split(' '));
+const AI_KEYS=/^(parameters|prompt|workflow|negative_prompt|Dream|sd-metadata|invokeai_metadata|invokeai_graph|generation_data|aigc|ai_metadata|fooocus_scheme)$/i;
+function walkPNG(b){const ch=[];let p=8;while(p+12<=b.length){const len=u32(b,p),t=S(b,p+4,4),e=p+12+len;if(e>b.length)throw new Error('This PNG is damaged or cut short.');ch.push({s:p,e,t,d:p+8,len});p=e;if(t==='IEND')break}return{ch,tail:p<b.length?p:-1}}
+function pngChunk(t,d){const o=new Uint8Array(12+d.length);w32(o,0,d.length);for(let i=0;i<4;i++)o[4+i]=t.charCodeAt(i);o.set(d,8);w32(o,8+d.length,crc(o.subarray(4,8+d.length)));return o}
+function cleanPNG(b){
+  const{ch}=walkPNG(b);const out=[b.subarray(0,8)];
+  for(const c of ch){
+    if(PNG_KEEP.has(c.t))out.push(b.subarray(c.s,c.e));
+    else if(c.t==='eXIf'){try{const t=parseTiff(b,c.d,c.d+c.len);if(t.onlyOrient)out.push(b.subarray(c.s,c.e));else if(t.orientation>1&&t.orientation<9)out.push(pngChunk('eXIf',orientTiff(t.orientation)))}catch{}}}
+  return cat(out)}
+async function inflate(u){try{const r=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate')).getReader();const parts=[];let n=0;for(;;){const{done,value}=await r.read();if(done)break;parts.push(value);n+=value.length;if(n>4e6){r.cancel();break}}return cat(parts)}catch{return null}}
+async function inspectPNG(b,rep){
+  const{ch,tail}=walkPNG(b);const txt=[];let txtSize=0;
+  for(const c of ch){const d=b.subarray(c.d,c.d+c.len),size=c.e-c.s;
+    if(PNG_KEEP.has(c.t)){if(c.t==='iCCP')grp(rep,'Colour profile (ICC)',{kept:true,fields:[['Name',clip(latin.decode(d.subarray(0,d.indexOf(0))))],['Size',kb(size)]]});continue}
+    if(c.t==='tEXt'||c.t==='zTXt'||c.t==='iTXt'){
+      const z=d.indexOf(0),key=latin.decode(d.subarray(0,z));let v='';
+      if(c.t==='tEXt')v=latin.decode(d.subarray(z+1));
+      else if(c.t==='zTXt'){const u=await inflate(d.subarray(z+2));v=u?latin.decode(u):'(compressed, '+kb(c.len)+')'}
+      else{const cf=d[z+1];let q=z+3;q=d.indexOf(0,q)+1;q=d.indexOf(0,q)+1;const body=d.subarray(q);let u=body;if(cf)u=await inflate(body);v=u?utf8.decode(u):'(compressed)'}
+      if(key==='XML:com.adobe.xmp'){xmpGroup(rep,v,size);continue}
+      txt.push([key,v]);txtSize+=size;
+      if(AI_KEYS.test(key)||(/comment|description/i.test(key)&&/"?(prompt|sampler|steps|cfg_scale|seed)"?\s*[:=]/i.test(v)))rep.ai.push('Contains a “'+key+'” field with generation settings');continue}
+    if(c.t==='eXIf'){exifGroup(rep,b,c.d,c.d+c.len,size);continue}
+    if(c.t==='caBX'){c2paGroup(rep,d,size);continue}
+    if(c.t==='tIME'){grp(rep,'Last-modified time',{fields:[['Time',u16(d,0)+'-'+String(d[2]).padStart(2,'0')+'-'+String(d[3]).padStart(2,'0')+' '+String(d[4]).padStart(2,'0')+':'+String(d[5]).padStart(2,'0')]],size});continue}
+    grp(rep,'Extra chunk ('+clip(c.t)+')',{fields:[['Size',kb(size)]],size,text:latin.decode(d.subarray(0,4096))})}
+  if(txt.length)grp(rep,'Text fields',{fields:txt.map(([k,v])=>[k,clip(v,400)]),size:txtSize,text:txt.map(x=>x.join(' ')).join('\n')});
+  if(tail>=0){const n=b.length-tail;grp(rep,'Data after end of image',{fields:[['Size',kb(n)]],size:n,text:latin.decode(b.subarray(tail,Math.min(b.length,tail+65536)))})}}
+
+/* ---------- WebP ---------- */
+const WEBP_KEEP=new Set(['VP8 ','VP8L','VP8X','ALPH','ANIM','ANMF','ICCP']);
+function walkWebP(b){const end=Math.min(b.length,8+u32le(b,4));const ch=[];let p=12;while(p+8<=end){const t=S(b,p,4),len=u32le(b,p+4);if(p+8+len>b.length)throw new Error('This WebP is damaged or cut short.');const e=Math.min(p+8+len+(len&1),b.length);ch.push({s:p,e,t,d:p+8,len});p=e}return{ch,tail:end<b.length?end:-1}}
+function cleanWebP(b){
+  const{ch}=walkWebP(b);const out=[];
+  for(const c of ch)if(WEBP_KEEP.has(c.t)){if(c.t==='VP8X'){const x=b.slice(c.s,c.e);x[8]&=~0x0C;out.push(x)}else out.push(b.subarray(c.s,c.e))}
+  const body=cat(out),h=new Uint8Array(12);h.set(b.subarray(0,4));w32le(h,4,4+body.length);h.set(b.subarray(8,12),8);return cat([h,body])}
+function inspectWebP(b,rep){
+  const{ch,tail}=walkWebP(b);
+  for(const c of ch){const size=c.e-c.s,d=b.subarray(c.d,c.d+c.len);
+    if(c.t==='ICCP'){grp(rep,'Colour profile (ICC)',{kept:true,fields:[['Size',kb(size)]]});continue}
+    if(WEBP_KEEP.has(c.t))continue;
+    if(c.t==='EXIF'){const o=S(d,0,4)==='Exif'?6:0;exifGroup(rep,b,c.d+o,c.d+c.len,size);continue}
+    if(c.t==='XMP '){xmpGroup(rep,utf8.decode(d),size);continue}
+    if(c.t==='C2PA'){c2paGroup(rep,d,size);continue}
+    grp(rep,'Extra chunk ('+clip(c.t)+')',{fields:[['Size',kb(size)]],size,text:latin.decode(d.subarray(0,4096))})}
+  if(tail>=0){const n=b.length-tail;grp(rep,'Data after end of image',{fields:[['Size',kb(n)]],size:n})}}
+
+/* ---------- GIF ---------- */
+function walkGIF(b){
+  const fl=b[10];let p=13+(fl&0x80?3*(1<<((fl&7)+1)):0);const segs=[{s:0,e:p,k:'keep'}];
+  const subs=q=>{while(q<b.length){const n=b[q];q+=1+n;if(n===0)return q}throw new Error('This GIF is damaged or cut short.')};
+  while(p<b.length){const c=b[p];
+    if(c===0x3B){segs.push({s:p,e:p+1,k:'keep'});p++;break}
+    if(c===0x2C){const f=b[p+9];const q=subs(p+10+(f&0x80?3*(1<<((f&7)+1)):0)+1);segs.push({s:p,e:q,k:'keep'});p=q;continue}
+    if(c===0x21){const l=b[p+1],q=subs(p+2),g={s:p,e:q,k:'keep'};
+      if(l===0xFE){g.k='drop';g.label='Comment'}
+      else if(l===0xFF){const id=S(b,p+3,11);if(!/^(NETSCAPE2\.0|ANIMEXTS1\.0|ICCRGBG1012)$/.test(id)){g.k='drop';g.label=id.startsWith('XMP Data')?'XMP':'Application block ('+clip(id)+')'}else if(id.startsWith('ICC'))g.label='ICC'}
+      else if(l!==0xF9&&l!==0x01){g.k='drop';g.label='Extension block'}
+      segs.push(g);p=q;continue}
+    break}
+  return{segs,tail:p<b.length?p:-1}}
+const cleanGIF=b=>cat(walkGIF(b).segs.filter(g=>g.k==='keep').map(g=>b.subarray(g.s,g.e)));
+function inspectGIF(b,rep){
+  const{segs,tail}=walkGIF(b);
+  for(const g of segs){const size=g.e-g.s;
+    if(g.label==='ICC'){grp(rep,'Colour profile (ICC)',{kept:true,fields:[['Size',kb(size)]]});continue}
+    if(g.k!=='drop')continue;
+    if(g.label==='XMP'){xmpGroup(rep,utf8.decode(b.subarray(g.s+14,g.e)),size);continue}
+    if(g.label==='Comment'){const parts=[];let q=g.s+2;while(b[q]){parts.push(b.subarray(q+1,q+1+b[q]));q+=1+b[q]}const v=latin.decode(cat(parts));grp(rep,'Comment',{fields:[['Text',clip(v)]],size,text:v});continue}
+    grp(rep,g.label,{fields:[['Size',kb(size)]],size,text:latin.decode(b.subarray(g.s,Math.min(g.e,g.s+4096)))})}
+  if(tail>=0){const n=b.length-tail;grp(rep,'Data after end of image',{fields:[['Size',kb(n)]],size:n})}}
+
+/* ---------- ISO BMFF (HEIC, AVIF, MP4, MOV) ---------- */
+const CONT=new Set(['moov','trak','mdia','minf','stbl','dinf','edts','mvex','iprp','ipco','udta','tref','grpl']);
+function boxes(b,s,e){const o=[];let p=s;while(p+8<=e){let n=u32(b,p),h=8;const t=S(b,p+4,4);if(n===1){n=u64(b,p+8);h=16}else if(n===0)n=e-p;if(n<h||p+n>e){if(o.length&&e-p<8)break;throw new Error('The file index is damaged ('+clip(t)+' box).')}o.push(mkBox(b,t,p+h,p+n));p+=n}return o}
+function preLen(b,t,s){if(t==='meta')return S(b,s+4,4)==='hdlr'?0:4;if(t==='iref')return 4;if(t==='iinf')return b[s]===0?6:8;return -1}
+function mkBox(b,t,s,e){const pl=preLen(b,t,s);if(pl>=0||CONT.has(t)){const k=Math.max(pl,0);return{t,pre:b.slice(s,s+k),kids:boxes(b,s+k,e)}}return{t,d:b.slice(s,e)}}
+const bsz=n=>8+(n.d?n.d.length:n.pre.length+n.kids.reduce((a,k)=>a+bsz(k),0));
+function bser(n,out){const h=new Uint8Array(8);w32(h,0,bsz(n));for(let i=0;i<4;i++)h[4+i]=n.t.charCodeAt(i);out.push(h);if(n.d)out.push(n.d);else{out.push(n.pre);for(const k of n.kids)bser(k,out)}return out}
+const kid=(n,t)=>n&&n.kids?n.kids.find(k=>k.t===t):undefined;
+const path=(n,...ts)=>ts.reduce((a,t)=>kid(a,t),n);
+const walkTree=(n,cb)=>{cb(n);if(n.kids)n.kids.forEach(k=>walkTree(k,cb))};
+async function tops(blob){
+  const o=[];let p=0;const n=blob.size;o.tail=-1;
+  while(p<n){if(n-p<8){o.tail=p;break}const h=await read(blob,p,16);let z=u32(h,0),hl=8;const t=S(h,4,4);
+    if(!/^[\x20-\x7e\xa9]{4}$/.test(t)){o.tail=p;break}
+    if(z===1){z=u64(h,8);hl=16}else if(z===0)z=n-p;
+    if(z<hl){o.tail=p;break}
+    if(p+z>n)throw new Error('The file is cut short: its '+t.trim()+' box runs past the end.');
+    o.push({t,s:p,e:p+z,hl});p+=z}
+  return o}
+const cstr=(d,p)=>{let q=p;while(q<d.length&&d[q])q++;return[utf8.decode(d.subarray(p,q)),q+1]};
+function parseInfe(d){const v=d[0];let p=4,id,type,name,ct='';
+  if(v>=2){id=v===2?u16(d,p):u32(d,p);p+=(v===2?2:4)+2;type=S(d,p,4);p+=4;[name,p]=cstr(d,p);if(type==='mime'||type==='uri ')ct=cstr(d,p)[0]}
+  else{id=u16(d,p);p+=4;[name,p]=cstr(d,p);ct=cstr(d,p)[0];type='mime'}
+  return{id,type,name,ct}}
+const isMetaItem=i=>['Exif','mime','uri ','c2pa','jumb'].includes(i.type);
+function parseIloc(d){const v=d[0];let p=4;const os=d[p]>>4,ls=d[p]&15,bs=d[p+1]>>4,is=(v===1||v===2)?d[p+1]&15:0;p+=2;const idn=v<2?2:4;const cnt=rN(d,p,idn);p+=idn;const items=[];
+  for(let i=0;i<cnt;i++){const it={ex:[]};it.id=rN(d,p,idn);p+=idn;it.cm=0;if(v===1||v===2){it.cmRaw=u16(d,p);it.cm=it.cmRaw&15;p+=2}it.dri=u16(d,p);p+=2;it.base=rN(d,p,bs);p+=bs;const ec=u16(d,p);p+=2;
+    for(let j=0;j<ec;j++){const x={};if(is){x.idx=rN(d,p,is);p+=is}x.off=rN(d,p,os);p+=os;x.len=rN(d,p,ls);p+=ls;it.ex.push(x)}items.push(it)}
+  return{v,flags:d.slice(1,4),os,ls,bs,is,items}}
+function serIloc(L){const v=L.v,idn=v<2?2:4,cm=v===1||v===2;let n=6+idn;for(const it of L.items)n+=idn+(cm?2:0)+2+L.bs+2+it.ex.length*(L.is+L.os+L.ls);
+  const d=new Uint8Array(n);d[0]=v;d.set(L.flags,1);d[4]=L.os<<4|L.ls;d[5]=L.bs<<4|L.is;let p=6;wN(d,p,idn,L.items.length);p+=idn;
+  for(const it of L.items){wN(d,p,idn,it.id);p+=idn;if(cm){w16(d,p,it.cmRaw);p+=2}w16(d,p,it.dri);p+=2;wN(d,p,L.bs,it.base);p+=L.bs;w16(d,p,it.ex.length);p+=2;for(const x of it.ex){if(L.is){wN(d,p,L.is,x.idx);p+=L.is}wN(d,p,L.os,x.off);p+=L.os;wN(d,p,L.ls,x.len);p+=L.ls}}
+  return d}
+function heifMeta(meta){
+  const iinf=kid(meta,'iinf'),ilocN=kid(meta,'iloc');
+  meta.kids=meta.kids.filter(k=>!['uuid','free','skip'].includes(k.t));
+  if(!iinf||!ilocN)return{zero:[]};
+  const ids=new Set(iinf.kids.filter(k=>k.t==='infe').map(k=>parseInfe(k.d)).filter(isMetaItem).map(i=>i.id));
+  const L=parseIloc(ilocN.d);
+  if(!ids.size)return{zero:[],L,ilocN};
+  iinf.kids=iinf.kids.filter(k=>!(k.t==='infe'&&ids.has(parseInfe(k.d).id)));
+  const cnt=iinf.kids.filter(k=>k.t==='infe').length;if(iinf.pre[0]===0)w16(iinf.pre,4,cnt);else w32(iinf.pre,4,cnt);
+  const zero=[],idat=kid(meta,'idat');
+  for(const it of L.items)if(ids.has(it.id))for(const x of it.ex){if(it.cm===0&&it.dri===0)zero.push([it.base+x.off,x.len]);else if(it.cm===1&&idat)idat.d.fill(0,it.base+x.off,it.base+x.off+x.len)}
+  L.items=L.items.filter(it=>!ids.has(it.id));
+  const iref=kid(meta,'iref');
+  if(iref){const w=iref.pre[0]===0?2:4;
+    iref.kids=iref.kids.map(r=>{const d=r.d;let p=0;const from=rN(d,p,w);p+=w;const c=u16(d,p);p+=2;const to=[];for(let i=0;i<c;i++){to.push(rN(d,p,w));p+=w}
+      if(ids.has(from))return null;const keep=to.filter(x=>!ids.has(x));if(!keep.length)return null;
+      const nd=new Uint8Array(w+2+keep.length*w);wN(nd,0,w,from);w16(nd,w,keep.length);keep.forEach((x,i)=>wN(nd,w+2+i*w,w,x));return{t:r.t,d:nd}}).filter(Boolean);
+    if(!iref.kids.length)meta.kids=meta.kids.filter(k=>k!==iref)}
+  const ipma=path(meta,'iprp','ipma');
+  if(ipma){const d=ipma.d,w=d[0]<1?2:4,aw=d[3]&1?2:1;let p=8;const n=u32(d,4),keep=[];
+    for(let i=0;i<n;i++){const s=p,id=rN(d,p,w);p+=w;const c=d[p];p+=1+c*aw;if(!ids.has(id))keep.push(d.subarray(s,p))}
+    const nd=cat([d.subarray(0,4),new Uint8Array(4),...keep]);w32(nd,4,keep.length);ipma.d=nd}
+  ilocN.d=serIloc(L);
+  return{zero,L,ilocN}}
+function patchIloc(L,map){
+  for(const it of L.items){if(it.cm!==0||it.dri!==0||!it.ex.length)continue;
+    const ds=it.ex.map(x=>{const a=it.base+x.off;return map(a)-a});
+    if(L.bs>0){if(ds.some(d=>d!==ds[0]))throw new Error('This image stores its data in an unusual layout.');it.base+=ds[0]}
+    else{if(L.os===0&&ds[0]!==0)throw new Error('This image stores its data in an unusual layout.');it.ex.forEach((x,i)=>x.off+=ds[i])}}}
+const trakInfo=tr=>{const hd=path(tr,'mdia','hdlr'),tk=kid(tr,'tkhd');return{h:hd?S(hd.d,8,4):'',id:tk?(tk.d[0]===1?u32(tk.d,20):u32(tk.d,12)):0}};
+function trakRanges(tr){
+  const st=path(tr,'mdia','minf','stbl');if(!st)return[];
+  const sz=kid(st,'stsz'),co=kid(st,'stco')||kid(st,'co64'),sc=kid(st,'stsc');if(!sz||!co||!sc)return[];
+  const d=sz.d,fixed=u32(d,4),ns=u32(d,8),size=i=>fixed||u32(d,12+i*4);
+  const c=co.d,nc=u32(c,4),w=co.t==='co64',off=i=>w?u64(c,8+i*8):u32(c,8+i*4);
+  const s=sc.d,ne=u32(s,4),ent=[];for(let i=0;i<ne;i++)ent.push([u32(s,8+i*12),u32(s,12+i*12)]);
+  const out=[];let si=0,ei=0;
+  for(let ci=0;ci<nc;ci++){while(ei+1<ent.length&&ent[ei+1][0]-1<=ci)ei++;const spc=ent.length?ent[ei][1]:0;let len=0;for(let k=0;k<spc&&si<ns;k++,si++)len+=size(si);if(len)out.push([off(ci),len])}
+  return out}
+const VDROP=new Set(['udta','meta','uuid','free','skip','wide','ID32','Xtra','XMP_','junk','pnot']);
+function pruneTree(n){if(n.kids){n.kids=n.kids.filter(k=>!VDROP.has(k.t));n.kids.forEach(pruneTree)}}
+function pruneMoov(moov){
+  if(kid(moov,'mvex'))throw new Error('Fragmented (streaming-style) MP4 isn’t supported.');
+  const zero=[],gone=new Set();
+  moov.kids=moov.kids.filter(k=>{if(k.t!=='trak')return true;const i=trakInfo(k);if(i.h==='meta'){gone.add(i.id);zero.push(...trakRanges(k));return false}return true});
+  pruneTree(moov);
+  for(const tr of moov.kids.filter(k=>k.t==='trak')){
+    const tf=kid(tr,'tref');
+    if(tf){tf.kids=tf.kids.map(r=>{const ids=[];for(let p=0;p+4<=r.d.length;p+=4)ids.push(u32(r.d,p));const k=ids.filter(x=>!gone.has(x));if(!k.length)return null;const d=new Uint8Array(k.length*4);k.forEach((x,i)=>w32(d,i*4,x));return{t:r.t,d}}).filter(Boolean);if(!tf.kids.length)tr.kids=tr.kids.filter(k=>k!==tf)}
+    if(trakInfo(tr).h==='vide'){const sd=path(tr,'mdia','minf','stbl','stsd');if(sd){const d=sd.d,n=u32(d,4);let p=8;for(let i=0;i<n&&p+86<=d.length;i++){const z=u32(d,p);if(z<86)break;d.fill(0,p+20,p+24);d.fill(0,p+50,p+82);p+=z}}}}
+  walkTree(moov,n=>{if(n.d&&(n.t==='mvhd'||n.t==='tkhd'||n.t==='mdhd'))n.d.fill(0,4,n.d[0]===1?20:12)});
+  return zero}
+function patchStco(moov,map){walkTree(moov,n=>{if(n.t==='stco'){const c=u32(n.d,4);for(let i=0;i<c;i++){const o=8+i*4;w32(n.d,o,map(u32(n.d,o)))}}else if(n.t==='co64'){const c=u32(n.d,4);for(let i=0;i<c;i++){const o=8+i*8;w64(n.d,o,map(u64(n.d,o)))}}})}
+async function cleanBMFF(blob,video){
+  const T=await tops(blob);
+  if(T.some(x=>x.t==='moof'))throw new Error('Fragmented (streaming-style) MP4 isn’t supported.');
+  const KEEP=new Set(video?['ftyp','moov','mdat','pdin']:['ftyp','meta','moov','mdat']);
+  const kept=T.filter(x=>KEEP.has(x.t));const zero=[];
+  if(!kept.some(x=>x.t==='mdat'||x.t==='meta'))throw new Error('This file has no media data I can find.');
+  for(const x of kept){if(x.t!=='moov'&&x.t!=='meta')continue;
+    if(x.e-x.s>256*1048576)throw new Error('The file index is unusually large.');
+    const b=await read(blob,x.s,x.e-x.s);x.tree=mkBox(b,x.t,x.hl,b.length);
+    if(x.t==='moov')zero.push(...pruneMoov(x.tree));else{const r=heifMeta(x.tree);zero.push(...r.zero);x.L=r.L;x.ilocN=r.ilocN}}
+  let pos=0;for(const x of kept){x.ns=pos;pos+=x.tree?bsz(x.tree):x.e-x.s}
+  const map=o=>{for(const x of kept)if(!x.tree&&o>=x.s&&o<x.e)return x.ns+(o-x.s);if(o===0)return 0;throw new Error('Some media data sits outside the parts of the file that can be kept.')};
+  for(const x of kept)if(x.tree){if(x.t==='moov')patchStco(x.tree,map);if(x.L){patchIloc(x.L,map);x.ilocN.d=serIloc(x.L)}}
+  zero.sort((a,b)=>a[0]-b[0]);
+  const parts=[];
+  for(const x of kept){
+    if(x.tree){parts.push(...bser(x.tree,[]));continue}
+    let p=x.s;for(const[a,l]of zero){let z0=Math.max(a,x.s,p);const z1=Math.min(a+l,x.e);if(z1<=z0)continue;if(z0>p)parts.push(blob.slice(p,z0));parts.push(new Uint8Array(z1-z0));p=z1}
+    if(p<x.e)parts.push(blob.slice(p,x.e))}
+  return new Blob(parts)}
+const QT={'©xyz':'Location','©mak':'Make','©mod':'Model','©swr':'Software','©too':'Encoder','©day':'Date','©nam':'Title','©ART':'Artist','©cmt':'Comment','©des':'Description','©inf':'Information','©enc':'Encoded by','©src':'Source','©wrt':'Writer','©aut':'Author','©cpy':'Copyright','©req':'Requirements','©fmt':'Format',loci:'Location',auth:'Author',titl:'Title',dscp:'Description',cprt:'Copyright',albm:'Album',yrrc:'Year'};
+const niceKey=k=>{const m={'com.apple.quicktime.location.ISO6709':'Location','com.apple.quicktime.make':'Make','com.apple.quicktime.model':'Model','com.apple.quicktime.software':'Software','com.apple.quicktime.creationdate':'Creation date','com.apple.quicktime.content.identifier':'Content identifier','com.apple.quicktime.location.accuracy.horizontal':'Location accuracy','com.android.version':'Android version','com.android.capture.fps':'Capture fps'};return m[k]||QT[k]||k};
+function metaFields(m){
+  const f=[],keys=kid(m,'keys'),il=kid(m,'ilst'),names=[];
+  if(keys){const d=keys.d,n=u32(d,4);let p=8;for(let i=0;i<n&&p+8<=d.length;i++){const z=u32(d,p);if(z<8)break;names.push(S(d,p+8,z-8));p+=z}}
+  if(il){const d=il.d;let p=0;while(p+8<=d.length){const z=u32(d,p);if(z<8)break;const raw=S(d,p+4,4),idx=u32(d,p+4);const key=d[p+4]===0&&names[idx-1]?names[idx-1]:raw;let q=p+8,val='';
+    while(q+16<=p+z){const z2=u32(d,q);if(z2<8)break;if(S(d,q+4,4)==='data'){const wt=u32(d,q+8)&0xFFFFFF,vb=d.subarray(q+16,q+z2);val=wt===1||wt===0?utf8.decode(vb):kb(vb.length)+' of data';break}q+=z2}
+    f.push([niceKey(key),clip(val)]);p+=z}}
+  for(const k of m.kids)if(!['hdlr','keys','ilst'].includes(k.t)&&k.d)f.push([clip(k.t),kb(k.d.length)]);
+  return f}
+function udtaFields(u,rep){
+  const f=[];
+  for(const k of u.kids){
+    if(k.t==='meta')continue;
+    if(k.t==='XMP_'){xmpGroup(rep,utf8.decode(k.d),k.d.length);continue}
+    const d=k.d||new Uint8Array(0);let v='';
+    if(k.t[0]==='©'&&d.length>=4){const l=u16(d,0);v=utf8.decode(d.subarray(4,4+l))}
+    else if(k.t==='loci'&&d.length>20){let p=6;p=cstr(d,p)[1]+1;const fx=o=>((d[o]<<24)|(d[o+1]<<16)|(d[o+2]<<8)|d[o+3])/65536;v=fx(p+4).toFixed(5)+', '+fx(p).toFixed(5)}
+    else{const s=latin.decode(d.subarray(0,512)).replace(/[^\x20-\x7e]+/g,' ').trim();v=s.length>3?s:kb(d.length)+' of data'}
+    f.push([QT[k.t]||clip(k.t),clip(v)])}
+  return f}
+const XMP_UUID='be7acfcb97a942e89c71999491e3afac',C2PA_UUID='d8fec3d61b0e483c92975828877ec481';
+function inspectMoov(moov,rep){
+  const mv=kid(moov,'mvhd');
+  if(mv){const t=mv.d[0]===1?u64(mv.d,4):u32(mv.d,4);if(t>0){const dt=new Date((t-2082844800)*1000);grp(rep,'Recording date',{fields:[['Created',isNaN(dt)?String(t):dt.toUTCString()]],size:0})}}
+  walkTree(moov,n=>{
+    if(n.t==='udta'){const f=udtaFields(n,rep);if(f.length)grp(rep,'QuickTime / MP4 tags',{fields:f,size:bsz(n)})}
+    else if(n.t==='meta'){const f=metaFields(n);if(f.length)grp(rep,'QuickTime metadata',{fields:f,size:bsz(n)})}
+    else if(n.t==='uuid'){const u=hex(n.d.subarray(0,16));if(u===XMP_UUID)xmpGroup(rep,utf8.decode(n.d.subarray(16)),n.d.length);else if(u===C2PA_UUID)c2paGroup(rep,n.d,n.d.length);else grp(rep,'Extra box (uuid)',{fields:[['ID',u]],size:n.d.length})}
+    else if(n.t==='trak'){const i=trakInfo(n);
+      if(i.h==='meta'){const sd=path(n,'mdia','minf','stbl','stsd');grp(rep,'Timed metadata track',{fields:[['Format',sd?clip(S(sd.d,12,4)):'unknown'],['Note','Can carry GPS, motion or camera data']],size:0})}
+      if(i.h==='vide'){const sd=path(n,'mdia','minf','stbl','stsd');if(sd&&sd.d.length>=90){const d=sd.d,l=Math.min(d[58],31),name=clip(latin.decode(d.subarray(59,59+l))),ven=S(d,28,4).replace(/\0/g,'');if(name||ven.trim())grp(rep,'Encoder name in video track',{fields:[name?['Compressor',name]:null,ven.trim()?['Vendor',ven]:null].filter(Boolean),size:0})}}}})}
+async function itemBytes(blob,L,it,idat){const parts=[];for(const x of it.ex){if(it.cm===0)parts.push(await read(blob,it.base+x.off,x.len||blob.size));else if(it.cm===1&&idat)parts.push(idat.d.subarray(it.base+x.off,it.base+x.off+x.len))}return cat(parts)}
+async function inspectBMFF(blob,rep,video){
+  const T=await tops(blob);
+  for(const x of T){const size=x.e-x.s;
+    if(x.t==='moov'||x.t==='meta'){if(size>256*1048576)continue;const b=await read(blob,x.s,size);const tree=mkBox(b,x.t,x.hl,b.length);
+      if(x.t==='moov')inspectMoov(tree,rep);
+      else if(video){grp(rep,'Top-level metadata box',{fields:metaFields(tree),size})}
+      else{const iinf=kid(tree,'iinf'),il=kid(tree,'iloc'),idat=kid(tree,'idat');if(!iinf||!il)continue;const L=parseIloc(il.d);
+        for(const inf of iinf.kids.filter(k=>k.t==='infe').map(k=>parseInfe(k.d)).filter(isMetaItem)){
+          const it=L.items.find(i=>i.id===inf.id);const d=it?await itemBytes(blob,L,it,idat):new Uint8Array(0);
+          if(inf.type==='Exif'&&d.length>8)exifGroup(rep,d,4+u32(d,0),d.length,d.length);
+          else if(/xmp|rdf\+xml/i.test(inf.ct))xmpGroup(rep,utf8.decode(d),d.length);
+          else if(/c2pa/i.test(inf.ct)||inf.type==='c2pa'||inf.type==='jumb')c2paGroup(rep,d,d.length);
+          else grp(rep,'Metadata item ('+clip(inf.ct||inf.type)+')',{fields:[['Size',kb(d.length)]],size:d.length,text:latin.decode(d.subarray(0,4096))})}
+        const ip=path(tree,'iprp','ipco');if(ip&&ip.kids.some(k=>k.t==='colr'))grp(rep,'Colour profile',{kept:true,fields:[['Stored as','Image property']]})}
+      continue}
+    if(x.t==='uuid'){const b=await read(blob,x.s+x.hl,Math.min(size-x.hl,64*1048576));const u=hex(b.subarray(0,16));
+      if(u===XMP_UUID)xmpGroup(rep,utf8.decode(b.subarray(16)),size);else if(u===C2PA_UUID)c2paGroup(rep,b,size);else grp(rep,'Extra box (uuid)',{fields:[['ID',u],['Size',kb(size)]],size,text:latin.decode(b.subarray(0,4096))});continue}
+    if(['ftyp','mdat','free','skip','wide','pdin'].includes(x.t))continue;
+    if(x.t==='moof'){grp(rep,'Fragmented MP4',{fields:[['Note','Streaming-style file; Clean can’t rewrite it']],kept:true});continue}
+    const b=await read(blob,x.s,Math.min(size,4096));grp(rep,'Extra box ('+clip(x.t)+')',{fields:[['Size',kb(size)]],size,text:latin.decode(b)})}
+  if(T.tail>=0){const n=blob.size-T.tail;grp(rep,'Data after end of file',{fields:[['Size',kb(n)]],size:n})}}
+
+/* ---------- dispatch ---------- */
+const BMFF=new Set(['avif','heif','mp4','mov']),VID=new Set(['mp4','mov']);
+const LABEL={jpeg:'JPG',png:'PNG',webp:'WebP',gif:'GIF',avif:'AVIF',heif:'HEIC',mp4:'MP4',mov:'MOV'};
+function sniffB(b){
+  if(b[0]===0xFF&&b[1]===0xD8&&b[2]===0xFF)return'jpeg';
+  if(b[0]===0x89&&S(b,1,3)==='PNG')return'png';
+  if(S(b,0,4)==='RIFF'&&S(b,8,4)==='WEBP')return'webp';
+  if(S(b,0,4)==='GIF8')return'gif';
+  if(S(b,4,4)==='ftyp'){const n=Math.min(u32(b,0),b.length),br=[];for(let p=8;p+4<=n;p+=4)if(p!==12)br.push(S(b,p,4));
+    if(br.some(x=>x==='avif'||x==='avis'))return'avif';
+    if(br.some(x=>/^(heic|heix|heim|heis|hevc|hevx|mif1|msf1|mif2)$/.test(x)))return'heif';
+    if(br.some(x=>/^dash|^cmf/.test(x)))return'!Fragmented (streaming-style) MP4 isn’t supported.';
+    return br[0]==='qt  '?'mov':'mp4'}
+  if(/^(moov|mdat|wide|free|skip|pnot)$/.test(S(b,4,4)))return'mov';
+  if(S(b,0,4)==='II*\0'||S(b,0,4)==='MM\0*')return'!TIFF and camera RAW files aren’t supported.';
+  if(u32(b,0)===0x1A45DFA3)return'!WebM and MKV aren’t supported. Use MP4 or MOV.';
+  if(S(b,0,4)==='RIFF'&&S(b,8,4)==='AVI ')return'!AVI isn’t supported. Use MP4 or MOV.';
+  if(S(b,0,2)==='BM')return'!BMP isn’t supported.';
+  if(S(b,0,5)==='%PDF-')return'!PDF isn’t supported.';
+  if(/<svg|<\?xml/i.test(S(b,0,64)))return'!SVG isn’t supported.';
+  return'!This file type isn’t supported.'}
+const sniff=async f=>f.size<12?'!This file is empty or too small.':sniffB(await read(f,0,64));
+async function inspectSafe(blob,kind){const rep=newRep(kind);if(BMFF.has(kind))await inspectBMFF(blob,rep,VID.has(kind));else{const b=new Uint8Array(await blob.arrayBuffer());await({jpeg:inspectJPEG,png:inspectPNG,webp:inspectWebP,gif:inspectGIF})[kind](b,rep)}return finish(rep)}
+async function cleanBlob(blob,kind){
+  if(BMFF.has(kind))return cleanBMFF(blob,VID.has(kind));
+  const b=new Uint8Array(await blob.arrayBuffer());
+  return new Blob([({jpeg:cleanJPEG,png:cleanPNG,webp:cleanWebP,gif:cleanGIF})[kind](b)])}
+async function dims(blob){try{const bm=await createImageBitmap(blob);const r=bm.width+'×'+bm.height;bm.close();return r}catch{return null}}
+function probe(blob,ms=20000){return new Promise(res=>{const v=document.createElement('video');v.muted=true;v.preload='auto';v.playsInline=true;const u=URL.createObjectURL(blob);let done=false;
+  const end=r=>{if(done)return;done=true;clearTimeout(t);v.removeAttribute('src');v.load();URL.revokeObjectURL(u);res(r)};
+  v.onloadeddata=()=>end({ok:true,dur:v.duration,w:v.videoWidth,h:v.videoHeight});v.onerror=()=>end({ok:false});
+  const t=setTimeout(()=>end({ok:false}),ms);v.src=u})}
+
+/* ---------- zip (stored) ---------- */
+async function crcBlob(blob,onp){let c=0xFFFFFFFF;const step=8*1048576;for(let p=0;p<blob.size;p+=step){c=crcRun(await read(blob,p,step),c);onp&&onp(Math.min(1,(p+step)/blob.size))}return(c^0xFFFFFFFF)>>>0}
+async function makeZip(entries,onp){
+  const parts=[],cd=[],used=new Set();let off=0,done=0;const total=entries.reduce((a,e)=>a+e.blob.size,0)||1;
+  for(const e of entries){let name=e.name,i=2;while(used.has(name.toLowerCase())){name=e.name.replace(/(\.[^.]*)?$/,m=>' ('+i+')'+m);i++}used.add(name.toLowerCase());
+    const nb=enc.encode(name),size=e.blob.size,c=await crcBlob(e.blob,f=>onp&&onp((done+f*size)/total));done+=size;
+    const h=new Uint8Array(30+nb.length),dv=new DataView(h.buffer);dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint16(6,0x0800,true);dv.setUint16(10,0,true);dv.setUint16(12,0x21,true);dv.setUint32(14,c,true);dv.setUint32(18,size,true);dv.setUint32(22,size,true);dv.setUint16(26,nb.length,true);h.set(nb,30);
+    const r=new Uint8Array(46+nb.length),dr=new DataView(r.buffer);dr.setUint32(0,0x02014b50,true);dr.setUint16(4,20,true);dr.setUint16(6,20,true);dr.setUint16(8,0x0800,true);dr.setUint16(14,0x21,true);dr.setUint32(16,c,true);dr.setUint32(20,size,true);dr.setUint32(24,size,true);dr.setUint16(28,nb.length,true);dr.setUint32(42,off,true);r.set(nb,46);
+    parts.push(h,e.blob);cd.push(r);off+=h.length+size}
+  const cdl=cd.reduce((a,x)=>a+x.length,0),z=new Uint8Array(22),dz=new DataView(z.buffer);dz.setUint32(0,0x06054b50,true);dz.setUint16(8,cd.length,true);dz.setUint16(10,cd.length,true);dz.setUint32(12,cdl,true);dz.setUint32(16,off,true);
+  return new Blob([...parts,...cd,z],{type:'application/zip'})}
+
+/* ---------- saving ---------- */
+const dlP=window.claude&&window.claude.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+const toastEl=$('#toast');let tt;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),5200)}
+async function save(name,blob){
+  const d=await dlP;
+  if(d){try{await d.save({filename:name,data:blob});return true}catch(e){const c=e&&e.code;
+    if(c==='declined')return false;
+    if(c==='rate_limited'){toast('Another save is still waiting for your answer. Try again in a moment.');return false}
+    if(c==='host_unavailable'){toast('This app can’t save files. Open the page in a browser or on a computer.');return false}
+    toast('That save didn’t go through ('+(c||'unknown')+'). Try again, or open this page in claude.ai.');return false}}
+  if(window.claude){toast('Saving isn’t available in this view. Open the page on claude.ai to save files.');return false}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return true}
+const DIRECT=new Set(['jpg','jpeg','png','webp','gif','mp4']);
+const extOf=n=>(n.match(/\.([^.]+)$/)||[,''])[1].toLowerCase();
+const baseOf=n=>n.replace(/\.[^.]+$/,'')||'file';
+const fallbackExt={jpeg:'jpg',png:'png',webp:'webp',gif:'gif',avif:'avif',heif:'heic',mp4:'mp4',mov:'mov'};
+function outName(row){const e=extOf(row.file.name);return e?row.file.name:row.file.name+'.'+fallbackExt[row.kind]}
+async function saveRow(row,btn){
+  const name=outName(row),e=extOf(name);btn.disabled=true;
+  try{if(DIRECT.has(e)){await save(name,row.out)}
+    else{const old=btn.textContent;btn.textContent='Zipping…';const z=await makeZip([{name,blob:row.out}]);btn.textContent=old;await save(baseOf(name)+'.zip',z)}}
+  finally{btn.disabled=false}}
+
+/* ---------- UI ---------- */
+let seq=0;const rows={clean:[],check:[]};const urls=new Set();
+function thumb(row){
+  if(['jpeg','png','webp','gif','avif'].includes(row.kind)&&row.file.size<LIM.img){const u=URL.createObjectURL(row.file);urls.add(u);return`<img alt="" src="${u}">`}
+  return esc(LABEL[row.kind]||'?')}
+const LIM={img:50*1048576,vid:2*1073741824,batch:25};
+const VERD={ai:['ai','AI tag found'],meta:['meta','No AI tag'],none:['none','No metadata']};
+function groupsHTML(rep,heading){
+  if(!rep.groups.length)return'<p class="meta">Nothing hidden in this file.</p>';
+  return(heading?`<p class="meta">${esc(heading)}</p>`:'')+'<div class="groups">'+rep.groups.map(g=>`<div class="g${g.kept?' kept':''}"><h4>${esc(g.title)}${g.kept?' <em>kept</em>':''}${g.size?` <small>${kb(g.size)}</small>`:''}</h4>${g.fields.length?'<dl>'+g.fields.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')+'</dl>':''}</div>`).join('')+'</div>'}
+const whyHTML=rep=>rep.ai.length?`<div class="why"><b>Why it's flagged</b><ul>${rep.ai.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>`:'';
+const blocks=rep=>[...new Set(rep.groups.filter(g=>!g.kept).map(g=>g.title.replace(/ \(.*\)$/,'')))];
+function rowShell(row,list){
+  const li=document.createElement('li');li.className='row';li.id='r'+row.id;
+  li.innerHTML=`<div class="th">${thumb(row)}</div><div><span class="nm"></span><span class="meta"></span><span class="msg"></span></div><div class="act"></div>`;
+  li.querySelector('.nm').textContent=row.file.name;const im=li.querySelector('img');if(im)im.onerror=()=>{im.parentNode.textContent=LABEL[row.kind]};row.el=li;$(list).append(li);return li}
+function setRow(row,{chip,meta,msg,err,actions=[],details,prog}){
+  const li=row.el;
+  if(meta!=null)li.querySelector('.meta').textContent=meta;
+  const m=li.querySelector('.msg');m.textContent=msg||'';m.classList.toggle('err',!!err);
+  const a=li.querySelector('.act');a.innerHTML=chip?`<span class="chip ${chip[0]}">${esc(chip[1])}</span>`:'';for(const b of actions)a.append(b);
+  li.querySelectorAll('details,.prog').forEach(x=>x.remove());
+  if(prog!=null){const p=document.createElement('div');p.className='prog';p.innerHTML='<i></i>';li.append(p);row.prog=p.firstChild;row.prog.style.width=Math.round(prog*100)+'%'}
+  if(details){const d=document.createElement('details');d.innerHTML=`<summary>${esc(details[0])}</summary>${details[1]}`;if(details[2])d.open=true;li.append(d)}}
+function mkBtn(label,fn,ghost){const b=document.createElement('button');b.type='button';b.className='btn sm'+(ghost?' ghost':'');b.textContent=label;b.onclick=()=>fn(b);return b}
+function refreshBars(){
+  const c=rows.clean,k=rows.check,ok=c.filter(r=>r.out);
+  $('#bar-clean').hidden=!c.length;$('#sum-clean').textContent=ok.length+' of '+c.length+' cleaned';
+  $('#zip').hidden=ok.filter(r=>!VID.has(r.kind)).length<2;
+  $('#bar-check').hidden=!k.length;$('#sum-check').textContent=k.length+' file'+(k.length===1?'':'s')+' checked';
+  $('#clean-all').hidden=!k.some(r=>r.rep&&r.rep.verdict!=='none')}
+
+async function admit(files,mode){
+  files=[...files];const out=[];const vids=[],imgs=[];
+  for(const f of files){const k=await sniff(f);if(k[0]==='!'){out.push({file:f,bad:k.slice(1)});continue}(VID.has(k)?vids:imgs).push({file:f,kind:k})}
+  let note='';
+  if(mode==='clean'&&vids.length&&(imgs.length||vids.length>1)){note='Videos go one at a time, on their own. ';if(imgs.length){vids.length=0;note+='Cleaning the images now; drop the video by itself next.'}else{vids.length=1;note+='Cleaning the first one.'}}
+  if(imgs.length>LIM.batch){note+=` Only the first ${LIM.batch} images were taken.`;imgs.length=LIM.batch}
+  if(note)toast(note.trim());
+  for(const x of[...imgs,...vids]){const lim=VID.has(x.kind)?LIM.vid:LIM.img;if(x.file.size>lim)x.bad=`Too large: ${kb(x.file.size)}. The limit is ${kb(lim)}.`;out.push(x)}
+  return out}
+async function runQueue(list,fn){for(const r of list)await fn(r);refreshBars()}
+
+async function checkRow(row){
+  setRow(row,{chip:['busy','Reading'],meta:(LABEL[row.kind]||'')+' · '+kb(row.file.size)});
+  try{row.rep=await inspectSafe(row.file,row.kind);const r=row.rep,[cls,lab]=VERD[r.verdict];
+    const msg=r.verdict==='ai'?r.ai[0]:r.verdict==='meta'?'Ordinary metadata: '+blocks(r).join(', '):r.groups.length?'Only what’s needed to display it (colour profile or rotation).':'Nothing hidden in this file.';
+    setRow(row,{chip:[cls,lab],msg,actions:r.verdict!=='none'?[mkBtn('Clean this',()=>sendToClean([row]),true)]:[],details:r.groups.length?['What’s inside',whyHTML(r)+groupsHTML(r),rows.check.length<=3]:null})}
+  catch(e){row.rep=null;setRow(row,{chip:['bad','Couldn’t read'],msg:e.message||String(e),err:1})}}
+async function cleanRow(row){
+  const vid=VID.has(row.kind);
+  setRow(row,{chip:['busy','Cleaning'],meta:(LABEL[row.kind]||'')+' · '+kb(row.file.size),prog:vid?0.05:null});
+  const P=v=>{if(row.prog)row.prog.style.width=Math.round(v*100)+'%'};
+  try{
+    const before=await inspectSafe(row.file,row.kind);P(.25);
+    const out=await cleanBlob(row.file,row.kind);P(.5);
+    const after=await inspectSafe(out,row.kind);P(.65);
+    const left=after.groups.filter(g=>!g.kept);
+    if(left.length)throw new Error('Something survived ('+left.map(g=>g.title).join(', ')+'), so this file isn’t offered.');
+    let note='';
+    if(vid){setRow(row,{chip:['busy','Test playing'],prog:.7});const o=await probe(row.file);
+      if(o.ok){const n=await probe(out);if(!n.ok||Math.abs(n.dur-o.dur)>0.5||n.w!==o.w)throw new Error('The cleaned video didn’t play in a test player, so it isn’t offered.');note=' Plays in a test player.'}
+      else note=' This browser can’t preview this codec, so the playback test was skipped.'}
+    else{const d0=await dims(row.file);if(d0){const d1=await dims(out);if(d1!==d0)throw new Error('The cleaned image didn’t open the same way, so it isn’t offered.')}}
+    row.out=out;row.before=before;row.after=after;
+    const rm=blocks(before),saved=row.file.size-out.size,e=extOf(outName(row));
+    const msg=(rm.length?'Removed '+rm.join(', '):'Nothing to remove; the file was already clean')+(saved>0?' ('+kb(saved)+').':'.')+note;
+    const actions=[mkBtn(DIRECT.has(e)?'Save':'Save (ZIP)',b=>saveRow(row,b)),mkBtn('Check result',()=>checkBlob(row),true)];
+    const det=before.groups.length?['What was removed',whyHTML(before)+groupsHTML(before),rows.clean.length<=3]:null;
+    setRow(row,{chip:['ok','Clean'],meta:(LABEL[row.kind]||'')+' · '+kb(row.file.size)+' → '+kb(out.size),msg,actions,details:det})}
+  catch(e){row.out=null;setRow(row,{chip:['bad','Not cleaned'],msg:e.message||String(e),err:1})}}
+
+async function addFiles(files,mode){
+  const list=await admit(files,mode);if(!list.length)return;
+  const fresh=[];
+  for(const x of list){const row={id:++seq,file:x.file,kind:x.kind};rows[mode].push(row);rowShell(row,'#l-'+mode);
+    if(x.bad){setRow(row,{chip:['bad',mode==='clean'?'Not cleaned':'Not read'],meta:kb(x.file.size),msg:x.bad,err:1})}else fresh.push(row)}
+  refreshBars();
+  await runQueue(fresh,mode==='clean'?cleanRow:checkRow)}
+function sendToClean(list){tab('clean');addFiles(list.map(r=>r.file),'clean')}
+function checkBlob(row){const f=new File([row.out],'Cleaned · '+outName(row),{type:row.file.type});tab('check');const r={id:++seq,file:f,kind:row.kind};rows.check.push(r);rowShell(r,'#l-check');refreshBars();runQueue([r],checkRow)}
+function clear(mode){rows[mode]=[];$('#l-'+mode).innerHTML='';for(const u of urls)URL.revokeObjectURL(u);urls.clear();refreshBars()}
+
+function tab(name){for(const n of['clean','check']){const on=n===name;$('#t-'+n).setAttribute('aria-selected',on);$('#p-'+n).hidden=!on}if(location.hash!=='#'+name)history.replaceState(null,'','#'+name)}
+$('#t-clean').onclick=()=>tab('clean');$('#t-check').onclick=()=>tab('check');
+document.querySelector('nav').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=$('#t-clean').getAttribute('aria-selected')==='true'?'check':'clean';tab(n);$('#t-'+n).focus()}});
+addEventListener('hashchange',()=>{if(/^#(clean|check)$/.test(location.hash))tab(location.hash.slice(1))});
+if(location.hash==='#check')tab('check');
+for(const m of['clean','check']){
+  const d=$('#d-'+m),inp=$('#f-'+m);
+  d.onclick=()=>inp.click();
+  inp.onchange=()=>{if(inp.files.length)addFiles(inp.files,m);inp.value=''};
+  d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('over')});
+  d.addEventListener('dragleave',()=>d.classList.remove('over'));
+  d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over');if(e.dataTransfer.files.length)addFiles(e.dataTransfer.files,m)})}
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files.length){const m=$('#p-check').hidden?'clean':'check';addFiles(e.dataTransfer.files,m)}});
+$('#clr-clean').onclick=()=>clear('clean');$('#clr-check').onclick=()=>clear('check');
+$('#clean-all').onclick=()=>sendToClean(rows.check.filter(r=>r.rep&&r.rep.verdict!=='none'&&!r.file.name.startsWith('Cleaned · ')));
+$('#zip').onclick=async()=>{const b=$('#zip');const ok=rows.clean.filter(r=>r.out&&!VID.has(r.kind));b.disabled=true;b.textContent='Zipping…';
+  try{const z=await makeZip(ok.map(r=>({name:outName(r),blob:r.out})));const dt=new Date();await save('twotone-cleaned-'+dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0')+'.zip',z)}
+  finally{b.disabled=false;b.textContent='Save all as ZIP'}};
+
+/* ---------- sample ---------- */
+$('#sample').onclick=async()=>{
+  const c=document.createElement('canvas');c.width=1200;c.height=750;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,750);g.addColorStop(0,'#094267');g.addColorStop(1,'#21adea');x.fillStyle=g;x.fillRect(0,0,1200,750);
+  x.fillStyle='#bacc32';x.beginPath();x.arc(860,300,110,0,7);x.fill();
+  x.fillStyle='#0181c1';x.beginPath();x.moveTo(0,560);x.bezierCurveTo(300,430,520,520,760,470);x.bezierCurveTo(950,430,1100,470,1200,450);x.lineTo(1200,750);x.lineTo(0,750);x.fill();
+  x.fillStyle='#062f4a';x.beginPath();x.moveTo(0,650);x.bezierCurveTo(260,580,560,640,820,600);x.bezierCurveTo(980,580,1110,610,1200,590);x.lineTo(1200,750);x.lineTo(0,750);x.fill();
+  const png=new Uint8Array(await(await new Promise(r=>c.toBlob(r,'image/png'))).arrayBuffer());
+  const xmp=`<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/" xmp:CreatorTool="ComfyUI" xmp:CreateDate="2026-03-14T09:26:53"><Iptc4xmpExt:DigitalSourceType rdf:resource="http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"/></rdf:Description></rdf:RDF></x:xmpmeta>`;
+  const params='lakeside hills at dawn, flat illustration, soft light\nNegative prompt: blurry, text\nSteps: 30, Sampler: DPM++ 2M Karras, CFG scale: 7, Seed: 1834402291, Size: 1200x750, Model: sd_xl_base_1.0';
+  const t1=pngChunk('tEXt',cat([enc.encode('parameters\0'),new Uint8Array([...params].map(ch=>ch.charCodeAt(0)&255))]));
+  const t2=pngChunk('iTXt',cat([enc.encode('XML:com.adobe.xmp\0\0\0\0\0'),enc.encode(xmp)]));
+  const out=cat([png.subarray(0,33),t1,t2,png.subarray(33)]);
+  tab('check');await addFiles([new File([out],'sample-ai-render.png',{type:'image/png'})],'check');
+  toast('Sample loaded. Its tags are made up for this demo.')};
+
+window.__tt={sniffB,inspect:inspectSafe,clean:cleanBlob,makeZip};
+}
+</script>
+<script>
+/* When framed (e.g. on the WordPress page), report height to the parent and place the toast in the visible part of the frame. */
+(function(){
+  if (window.parent === window) return;
+  var last = 0;
+  function send(){
+    var b = document.body, cs = getComputedStyle(b);
+    var h = Math.ceil(b.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom));
+    if (h !== last) { last = h; window.parent.postMessage({tt:'height', h:h}, '*'); }
+  }
+  window.addEventListener('load', send);
+  if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+  setInterval(send, 1000);
+  window.addEventListener('message', function(e){
+    var m = e.data;
+    if (!m || m.tt !== 'view' || typeof m.bottom !== 'number') return;
+    var t = document.getElementById('toast'); if (!t) return;
+    t.style.bottom = 'auto';
+    t.style.top = Math.max(20, m.bottom - 90) + 'px';
+  });
+})();
+</script>
+</body>
+</html>
